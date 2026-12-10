@@ -260,7 +260,27 @@ dialog{padding:20px;border-radius:22px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 #placeBtn.ok{background:#1f9d55;color:#fff;pointer-events:none;white-space:normal;line-height:1.4;text-align:center}
+
+.sync{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.8rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surf);white-space:nowrap}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.sync.ok{color:var(--ok)}
+.sync.pend{color:#e0a526}
+.sync.busy{color:var(--orc)}
+.rr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.rr{grid-template-columns:1fr}}
+
+@media(max-width:900px){
+ body.edit #chips{flex-wrap:wrap;overflow-x:visible;margin-inline:0;padding-inline:0;gap:8px}
+ body.edit #chips .btn{flex:0 0 auto}
+}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d0814">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NØVA">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -402,7 +422,8 @@ dialog{padding:20px;border-radius:22px}
 <dialog id="dAdmin"><form id="fAdmin" autocomplete="off">
   <h3 data-i="aTitle"></h3>
   <div id="aSetup"><p class="sub" data-i="tokH"></p><label><span data-i="tokL"></span><input id="aTok" type="password" autocomplete="off" spellcheck="false"></label></div>
-  <label><span id="aPwL" data-i="pw"></span><input id="aPw" type="password" autocomplete="current-password" required></label>
+  <div class="rr"><label><span data-i="ownL"></span><input id="aOwner" autocomplete="off" spellcheck="false" dir="ltr" placeholder="ZeyadTests"></label><label><span data-i="repoL"></span><input id="aRepo" autocomplete="off" spellcheck="false" dir="ltr" placeholder="NOVA"></label></div><p class="sub" data-i="repoH"></p>
+<label><span id="aPwL" data-i="pw"></span><input id="aPw" type="password" autocomplete="current-password" required></label>
   <p class="amsg" id="aMsg" role="alert"></p>
   <div class="acts"><button type="button" class="btn" data-close data-i="close"></button><button class="btn hot" data-i="unlock"></button></div>
   <button type="button" class="alink" id="aForget" data-i="forget" hidden></button>
@@ -425,8 +446,11 @@ const INSTAGRAM_URL = "https://www.instagram.com/nova_store.eg1/"; // your Insta
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61595067384003"; // your Facebook page
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyAIHIIBFuGSPn8qlP0BZHYBG4xfNcyzEavuaUcAU7Vy2D9u2av7XlmnyRBFYCgpmQGKw/exec";                       // Google Apps Script Web App URL (ends with /exec). Leave empty to skip the sheet
 const CURRENCY = "EGP";
-const GH_OWNER = "store010";   // your GitHub username
-const GH_REPO = "NOVA";        // your repo name
+const GH_OWNER_DEFAULT = "ZeyadTests"; // default GitHub owner (editable in the admin screen)
+const GH_REPO_DEFAULT = "NOVA";      // default repo name (editable in the admin screen)
+const REPO_KEY = 'nova_repo';
+let repoCfg = (() => { try { const r = JSON.parse(localStorage.getItem(REPO_KEY)); if (r && r.owner && r.repo) return r; } catch {} return { owner: GH_OWNER_DEFAULT, repo: GH_REPO_DEFAULT }; })();
+const apiBase = () => `https://api.github.com/repos/${repoCfg.owner}/${repoCfg.repo}`;
 const DATA_FILE = "products.json"; // the file the admin panel publishes to
 
 const T = {
@@ -512,7 +536,7 @@ function render() {
   $('#gseg').innerHTML = [['all', t('all')], ['w', t('gW')], ['m', t('gM')]].map(([k, l]) => `<button class="${gen === k ? 'on' : ''}" data-g="${k}">${l}</button>`).join('');
   let h = `<button class="chip ${cat === 'all' ? 'on' : ''}" data-cat="all">${t('all')}</button>`;
   cats.forEach(c => h += `<button class="chip ${cat === c.id ? 'on' : ''}" data-cat="${c.id}">${esc(nm(c))}</button>`);
-  if (edit) h += `<button class="btn" id="mCats">${t('cats')}</button><button class="btn" id="aProd">${t('addProd')}</button><button class="btn ${dirty ? 'hot' : ''}" id="mPub">${t('publish')}${dirty ? ' •' : ''}</button><button class="btn" id="mDl">${t('dl')}</button><button class="btn" id="mImp">${t('imp')}</button><button class="btn" id="mDisc">${t('discard')}</button><button class="btn" id="mLock">${t('lock')}</button>`;
+  if (edit) h += `<button class="btn" id="mCats">${t('cats')}</button><button class="btn" id="aProd">${t('addProd')}</button><button class="btn ${dirty ? 'hot' : ''}" id="mPub">${t('publish')}${dirty ? ' •' : ''}</button><button class="btn" id="mDl">${t('dl')}</button><button class="btn" id="mImp">${t('imp')}</button><button class="btn" id="mDisc">${t('discard')}</button><button class="btn" id="mSet" aria-label="Settings" title="${t('aTitle')}">⚙</button><span class="sync ${dirty ? 'pend' : 'ok'}" id="syncStat">${dirty ? t('unsynced') : t('synced')}</span><button class="btn" id="mLock">${t('lock')}</button>`;
   $('#chips').innerHTML = h;
   const mi = cats.map(c => `<span>${esc(nm(c))} Ø</span>`).join('');
   $('#mq').innerHTML = mi + mi + mi + mi;
@@ -625,6 +649,7 @@ document.addEventListener('click', e => {
   else if (b.id === 'mDl') downloadJSON();
   else if (b.id === 'mImp') $('#impFile').click();
   else if (b.id === 'mDisc') discard();
+  else if (b.id === 'mSet') openAdmin();
   else if (b.id === 'mLock') lockAdmin();
   else if (b.id === 'adminLink') openAdmin();
   else if (b.id === 'aForget') { if (confirm(t('forgetQ'))) { try { localStorage.removeItem(VAULT_KEY); } catch {} openAdmin(); } }
@@ -666,9 +691,19 @@ document.querySelectorAll('.rv').forEach(e => io ? io.observe(e) : e.classList.a
 Object.assign(T.en, {admin:"Admin", aTitle:"Admin access", pw:"Password", newPw:"Choose a password (min 6 characters)", tokL:"GitHub token", tokH:"One-time setup on this device. Paste your GitHub token: it gets encrypted with your password and stays in this browser only.", unlock:"Unlock", forget:"Reset this device", forgetQ:"Remove the saved login from this device? You will need your GitHub token again.", wrongPw:"Wrong password", pwShort:"Password must be at least 6 characters", badTok:"GitHub rejected this token. Check it has access to this repo.", unlocked:"Admin unlocked", publish:"Publish", dl:"Download JSON", imp:"Import JSON", discard:"Discard changes", lock:"Lock", uploading:"Uploading", pubDone:"Published ✓ Live in about a minute", pubFail:"Publish failed", impBad:"This is not a valid products file", impOk:"Imported. Press Publish to make it live", discardQ:"Discard all unpublished changes?", lockQ:"You have unpublished changes. Lock anyway?", loading:"Loading…"});
 Object.assign(T.ar, {admin:"الأدمن", aTitle:"دخول الأدمن", pw:"الباسورد", newPw:"اختار باسورد (6 حروف على الأقل)", tokL:"GitHub token", tokH:"إعداد لمرة واحدة على الجهاز ده. الصق التوكن بتاعك: بيتشفّر بالباسورد وبيفضل في المتصفح ده بس.", unlock:"دخول", forget:"مسح الدخول من الجهاز ده", forgetQ:"تمسح بيانات الدخول المحفوظة من الجهاز ده؟ هتحتاج التوكن تاني.", wrongPw:"الباسورد غلط", pwShort:"الباسورد لازم يكون 6 حروف على الأقل", badTok:"GitHub رفض التوكن. اتأكد إنه عنده صلاحية على الريبو ده.", unlocked:"تم فتح الأدمن", publish:"نشر", dl:"تحميل JSON", imp:"استيراد JSON", discard:"إلغاء التعديلات", lock:"قفل", uploading:"برفع", pubDone:"تم النشر ✓ هيظهر للكل في حوالي دقيقة", pubFail:"النشر فشل", impBad:"الملف ده مش ملف منتجات صحيح", impOk:"تم الاستيراد. اضغط نشر عشان يظهر للكل", discardQ:"تلغي كل التعديلات غير المنشورة؟", lockQ:"فيه تعديلات لسه متنشرتش. تقفل برضه؟", loading:"جاري التحميل…"});
 
+Object.assign(T.en, {synced:"Synced", unsynced:"Not synced yet", syncing:"Publishing…", syncedH:"Every change is live on the site", unsyncedH:"Saved on this phone only. It syncs to GitHub when the connection is back.", offWait:"No connection right now. Your changes are saved on this phone and will sync when the internet is back.", storeFull:"Storage is full: use smaller photos or image links.", ownL:"GitHub owner", repoL:"Repo", repoH:"The account and repo that hold the shop. Change them if you rename the repo.", repoNeed:"Enter the GitHub owner and the repo name."});
+Object.assign(T.ar, {synced:"متزامن", unsynced:"لسه متزامنش", syncing:"بيتنشر…", syncedH:"كل التعديلات ظاهرة على الموقع", unsyncedH:"محفوظ على الموبايل بس، وهيتزامن مع GitHub أول ما النت يرجع.", offWait:"مفيش نت دلوقتي. تعديلاتك محفوظة على الموبايل وهتتزامن أول ما النت يرجع.", storeFull:"المساحة اتملت: استخدم صور أصغر أو روابط صور.", ownL:"اسم الحساب على GitHub", repoL:"اسم الريبو", repoH:"اسم الحساب والريبو بتاع المتجر. غيّرهم لو غيّرت اسم الريبو.", repoNeed:"اكتب اسم الحساب واسم الريبو."});
 const VAULT_KEY = 'nova_vault';
-const API = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`;
-const markDirty = () => { dirty = true; };
+const PEND_KEY = 'nova_pending';
+function savePending() { try { localStorage.setItem(PEND_KEY, JSON.stringify({ cats, prods, ts: Date.now() })); } catch { toast(t('storeFull')); } }
+function clearPending() { try { localStorage.removeItem(PEND_KEY); } catch {} }
+function syncUI() {
+  const el = document.getElementById('syncStat');
+  if (!el) return;
+  const s = publishing ? ['busy', t('syncing')] : dirty ? ['pend', t('unsynced')] : ['ok', t('synced')];
+  el.className = 'sync ' + s[0]; el.textContent = s[1]; el.title = dirty ? t('unsyncedH') : t('syncedH');
+}
+const markDirty = () => { dirty = true; savePending(); syncUI(); };
 const u8b64 = u => { let b = ''; u.forEach(c => b += String.fromCharCode(c)); return btoa(b); };
 const b64u8 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const strB64 = s => u8b64(new TextEncoder().encode(s));
@@ -688,7 +723,7 @@ async function openVault(pw) {
   return new TextDecoder().decode(pt);
 }
 const ghFetch = (url, opt = {}, tok = adminToken) => fetch(url, {...opt, headers:{Accept:'application/vnd.github+json', Authorization:'Bearer ' + tok, ...(opt.body ? {'Content-Type':'application/json'} : {})}});
-const checkToken = async tok => { try { return (await ghFetch(API, {}, tok)).ok; } catch { return false; } };
+const checkToken = async tok => { try { return (await ghFetch(apiBase(), {}, tok)).ok; } catch { return false; } };
 
 function openAdmin() {
   const has = !!localStorage.getItem(VAULT_KEY);
@@ -696,6 +731,7 @@ function openAdmin() {
   $('#aPwL').dataset.i = has ? 'pw' : 'newPw'; $('#aPwL').textContent = t(has ? 'pw' : 'newPw');
   $('#aForget').hidden = !has;
   $('#aMsg').textContent = ''; $('#aPw').value = ''; $('#aTok').value = '';
+  $('#aOwner').value = repoCfg.owner; $('#aRepo').value = repoCfg.repo;
   if (!$('#dAdmin').open) $('#dAdmin').showModal();
   $('#aPw').focus();
 }
@@ -704,6 +740,11 @@ $('#fAdmin').addEventListener('submit', async e => {
   const pw = $('#aPw').value, setup = !localStorage.getItem(VAULT_KEY), msg = $('#aMsg');
   msg.textContent = '…';
   try {
+    const ow = ($('#aOwner').value || '').trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/.*$/, '');
+    const rp = ($('#aRepo').value || '').trim().replace(/^https?:\/\/github\.com\/[^/]+\//i, '').replace(/\/.*$/, '');
+    if (!ow || !rp) { msg.textContent = t('repoNeed'); return; }
+    repoCfg = { owner: ow, repo: rp };
+    try { localStorage.setItem(REPO_KEY, JSON.stringify(repoCfg)); } catch {}
     let tok;
     if (setup) {
       tok = $('#aTok').value.trim();
@@ -719,11 +760,11 @@ $('#fAdmin').addEventListener('submit', async e => {
 });
 function lockAdmin() {
   if (dirty && !confirm(t('lockQ'))) return;
-  adminToken = null; edit = false; dirty = false; $('#edit').hidden = true; render();
+  adminToken = null; edit = false; $('#edit').hidden = true; render();
 }
 async function discard() {
   if (dirty && !confirm(t('discardQ'))) return;
-  await loadData(); dirty = false; render();
+  clearPending(); await loadData(); dirty = false; render();
 }
 
 async function loadData() {
@@ -731,15 +772,19 @@ async function loadData() {
     const r = await fetch(DATA_FILE + '?t=' + Date.now(), {cache:'no-store'});
     if (r.ok) { const j = await r.json(); if (Array.isArray(j.prods) && Array.isArray(j.cats) && j.cats.length) { cats = j.cats; prods = j.prods; } }
   } catch {}
+  try {
+    const p = JSON.parse(localStorage.getItem(PEND_KEY));
+    if (p && Array.isArray(p.prods) && p.prods.length && Array.isArray(p.cats) && p.cats.length) { cats = p.cats; prods = p.prods; dirty = true; }
+  } catch {}
   ready = true;
 }
 
 async function putFile(path, contentB64, msg) {
   for (let i = 0; i < 2; i++) {
     let sha;
-    const g = await ghFetch(`${API}/contents/${path}?t=${Date.now()}`);
+    const g = await ghFetch(`${apiBase()}/contents/${path}?t=${Date.now()}`);
     if (g.ok) sha = (await g.json()).sha; else if (g.status !== 404) throw new Error('GitHub ' + g.status + (g.status === 401 ? ' (token expired or invalid)' : ''));
-    const r = await ghFetch(`${API}/contents/${path}`, {method:'PUT', body:JSON.stringify({message:msg, content:contentB64, sha})});
+    const r = await ghFetch(`${apiBase()}/contents/${path}`, {method:'PUT', body:JSON.stringify({message:msg, content:contentB64, sha})});
     if (r.ok) return;
     if (r.status === 409 && !i) continue;
     let d = ''; try { d = (await r.json()).message; } catch {}
@@ -748,7 +793,8 @@ async function putFile(path, contentB64, msg) {
 }
 async function publish() {
   if (!adminToken || publishing) return;
-  publishing = true;
+  if (!navigator.onLine) { toast(t('offWait')); syncUI(); return; }
+  publishing = true; syncUI();
   try {
     for (const p of prods) {
       const m = /^data:image\/(\w+);base64,/.exec(p.img || '');
@@ -760,9 +806,9 @@ async function publish() {
       imgCache[path] = p.img; p.img = path;
     }
     await putFile(DATA_FILE, strB64(JSON.stringify({updated:new Date().toISOString(), cats, prods}, null, 2)), 'Update products');
-    dirty = false; render(); toast(t('pubDone'));
+    dirty = false; clearPending(); render(); toast(t('pubDone'));
   } catch (err) { alert(t('pubFail') + '\n' + err.message); }
-  publishing = false;
+  publishing = false; syncUI();
 }
 
 function downloadJSON() {
@@ -781,6 +827,8 @@ $('#impFile').addEventListener('change', async e => {
   } catch { alert(t('impBad')); }
 });
 addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+addEventListener('online', () => { syncUI(); if (edit && dirty && adminToken && !publishing) publish(); });
+addEventListener('offline', () => syncUI());
 try { localStorage.removeItem('gh_prods'); localStorage.removeItem('gh_cats'); localStorage.removeItem('gh_admin'); } catch {}
 
 // ---- Theme, progress bar, hero glow, card tilt ----
@@ -813,5 +861,7 @@ $('#grid').addEventListener('pointerout', e => {
 applyLang();
 loadData().then(render);
 </script>
+
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}</script>
 </body>
 </html>

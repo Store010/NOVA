@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل الأدمن - NØVA</title>
+<style>
+body{font:16px/1.9 Cairo,Tahoma,Arial,sans-serif;background:#0d0814;color:#f7f0ea;max-width:720px;margin:0 auto;padding:26px 20px 60px}
+h1{font-size:1.7rem;margin:0 0 6px;color:#ecca90}
+h2{font-size:1.15rem;margin:26px 0 8px;color:#ff8fb8;border-bottom:1px solid #ffffff1c;padding-bottom:6px}
+p,li{color:#e8e0ee}
+ol,ul{padding-inline-start:22px}
+b{color:#fff}
+code{background:#1a1227;border:1px solid #ffffff1c;border-radius:8px;padding:1px 7px;font-size:.92rem;color:#ecca90;direction:ltr;display:inline-block}
+.tip{background:#1a1227;border:1px solid #ffffff1c;border-radius:14px;padding:12px 16px;margin:12px 0}
+.tip b{color:#ff8fb8}
+</style>
+<h1>دليل الأدمن - متجر NØVA</h1>
+<p>من جوه التطبيق نفسه تقدر تضيف منتجات وتعدّل الأقسام والأسعار، والتعديل بيروح لوحده على ريبو GitHub، والموقع على Pages بيتحدّث.</p>
+
+<h2>قبل ما تبدأ</h2>
+<ul>
+<li>الريبو <b>NOVA</b> لازم يكون موجود على حسابك <b>ZeyadTests</b> والملفات مرفوعة عليه وPages متظبط على main / (root).</li>
+<li>التوكن بيتعمل <b>بعد</b> ما الريبو يكون موجود، لأنه بيختار الريبو بالاسم.</li>
+</ul>
+
+<h2>1) مرة واحدة بس: اعمل توكن GitHub</h2>
+<ol>
+<li>افتح <code>github.com</code> وسجّل دخول بحساب <b>ZeyadTests</b>.</li>
+<li>روح على: <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+<li><b>Token name:</b> أي اسم، مثلاً <code>nova-admin</code>.</li>
+<li><b>Expiration:</b> اختار مدة (سنة مثلاً). لو خلص، بتعمل واحد جديد بنفس الخطوات.</li>
+<li><b>Repository access:</b> <b>Only select repositories</b> → اختار ريبو <b>NOVA</b> بس.</li>
+<li><b>Permissions</b> → <b>Repository permissions</b> → عند <b>Contents</b> اختار <b>Read and write</b>. (مش محتاج أي صلاحية تانية).</li>
+<li>دوس <b>Generate token</b> وانسخ التوكن (بيظهر مرة واحدة بس، شكله بيبدأ بـ <code>github_pat_</code>).</li>
+</ol>
+
+<h2>2) فين تحط التوكن</h2>
+<ol>
+<li>افتح التطبيق، وانزل لآخر الصفحة خالص (الفوتر).</li>
+<li>فيه علامة <b>قفل صغيرة</b> جنب الحقوق، دوس عليها.</li>
+<li>الصق التوكن في خانة <b>GitHub token</b>.</li>
+<li>اتأكد إن <b>GitHub owner</b> = <code>ZeyadTests</code> و <b>Repo</b> = <code>NOVA</code> (لو سمّيت الريبو باسم تاني، اكتبه هنا).</li>
+<li>اختار <b>باسورد</b> 6 حروف على الأقل، ودوس <b>Unlock</b>.</li>
+</ol>
+<div class="tip"><b>التوكن بيتخزن مشفّر على موبايلك انت بس</b>، ومش بيتحط في أي ملف بيترفع على الريبو. والزوار مش بيشوفوا شاشة الأدمن خالص.</div>
+
+<h2>3) بعد كده: كل تعديل</h2>
+<ol>
+<li>دوس <b>وضع التعديل</b> من فوق.</li>
+<li>عدّل منتج أو أضف جديد (<b>+ أضف منتج</b>)، أو <b>إدارة الأقسام</b>.</li>
+<li>دوس <b>نشر</b>، وشوف شارة الحالة:</li>
+</ol>
+<ul>
+<li><b>متزامن</b> = كل حاجة وصلت للريبو والموقع هيتحدّث في حوالي دقيقة.</li>
+<li><b>لسه متزامنش</b> = التعديل محفوظ على الموبايل ولسه موصلش. لو النت قطع بيفضل محفوظ وبيتزامن لوحده أول ما النت يرجع (أو دوس نشر تاني).</li>
+<li><b>بيتنشر…</b> = بيرفع دلوقتي، استنى ثانية.</li>
+</ul>
+<div class="tip"><b>للتغيير:</b> عايز تغيّر التوكن؟ دوس <b>مسح الدخول من الجهاز ده</b> وأدخله تاني. عايز تغيّر اسم الحساب أو الريبو؟ دوس زرار <b>⚙</b> جنب زرار النشر وعدّلهم.</div>
+
+<h2>4) لو حصلت مشكلة</h2>
+<ul>
+<li><b>"GitHub rejected this token"</b>: التوكن غلط أو مش عليه صلاحية Contents على الريبو ده. اعمل واحد جديد واتأكد من خطوة 1.6.</li>
+<li><b>"GitHub 404"</b>: اسم الحساب أو اسم الريبو مش مظبوط، أو الريبو مش موجود. عدّلهم من زرار ⚙.</li>
+<li><b>الصور كبيرة</b>: صوّر صورة أصغر، أو حط رابط صورة بدل رفعها.</li>
+</ul>
+</body></html>
