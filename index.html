@@ -558,6 +558,7 @@ body.dragging .card.drag{opacity:.4}
 <dialog id="dAdmin"><form id="fAdmin" autocomplete="off">
   <h3 data-i="aTitle"></h3>
   <div id="aSetup"><p class="sub" data-i="tokH"></p><label><span data-i="tokL"></span><input id="aTok" type="password" autocomplete="off" spellcheck="false"></label></div>
+  <label id="aRepoFixRow" hidden><span data-i="repoFixL"></span><input id="aRepoFix" autocomplete="off" spellcheck="false" dir="ltr" placeholder="NOVA"></label>
   <div id="aMore" hidden>
   <div class="rr"><label><span data-i="ownL"></span><input id="aOwner" autocomplete="off" spellcheck="false" dir="ltr" placeholder="ZeyadTests"></label><label><span data-i="repoL"></span><input id="aRepo" autocomplete="off" spellcheck="false" dir="ltr" placeholder="NOVA"></label></div><p class="sub" data-i="repoH"></p>
   <details class="shp"><summary data-i="shopT"></summary>
@@ -579,8 +580,7 @@ body.dragging .card.drag{opacity:.4}
   <p class="sub" data-i="abH"></p>
   </details>
   </div>
-<label><span id="aPwL" data-i="pw"></span><input id="aPw" type="password" autocomplete="current-password" required></label>
-  <p class="sub" id="aPwH" data-i="pwH" hidden></p>
+<label id="aPwRow"><span id="aPwL" data-i="pw"></span><input id="aPw" type="password" autocomplete="current-password" required></label>
   <p class="amsg" id="aMsg" role="alert"></p>
   <div class="acts"><button type="button" class="btn" data-close data-i="close"></button><button class="btn hot" data-i="unlock"></button></div>
   <button type="button" class="alink" id="aForget" data-i="forget" hidden></button>
@@ -599,7 +599,7 @@ body.dragging .card.drag{opacity:.4}
 // ---- Settings: replace with your real numbers/links ----
 const SHOP_DEFAULTS = { phone: "01000000000", wa: "201000000000", ig: "https://www.instagram.com/nova_store.egy1/", tt: "https://www.tiktok.com/@nova_store.egy1", fb: "https://www.facebook.com/profile.php?id=61595067384003" };const SHEET_URL = "https://script.google.com/macros/s/AKfycbyAIHIIBFuGSPn8qlP0BZHYBG4xfNcyzEavuaUcAU7Vy2D9u2av7XlmnyRBFYCgpmQGKw/exec";                       // Google Apps Script Web App URL (ends with /exec). Leave empty to skip the sheet
 const CURRENCY = "EGP";
-const GH_OWNER_DEFAULT = "ZeyadTests"; // default GitHub owner (editable in the admin screen)
+const GH_OWNER_DEFAULT = "Store010"; // default GitHub owner (editable in the admin screen)
 const GH_REPO_DEFAULT = "NOVA";      // default repo name (editable in the admin screen)
 const REPO_KEY = 'nova_repo';
 let repoCfg = (() => { try { const r = JSON.parse(localStorage.getItem(REPO_KEY)); if (r && r.owner && r.repo) return r; } catch {} return { owner: GH_OWNER_DEFAULT, repo: GH_REPO_DEFAULT }; })();
@@ -1141,8 +1141,8 @@ Object.assign(T.en, {passT:"Admin passcode", passPh:"Passcode", passSet:"The pas
 Object.assign(T.ar, {passT:"باسكود الأدمن", passPh:"الباسكود", passSet:"الباسورد اللي بتحدده دلوقتي هو باسكود الأدمن. هيتطلب منك قبل أي إعداد أو أي أداة تعديل تفتح.", passRep:"أعد كتابة الباسكود", passShort:"٤ حروف على الأقل.", passDiff:"الباسكودين مش زي بعض.", passWrong:"الباسكود غلط.", passGo:"دخول", passNote:"بيتحفظ كـ hash مشفّر جوه products.json، فبيمشي مع المتجر وبيشتغل على أي جهاز. لو نسيته: افتح products.json على جيت هاب، امسح سطر pass، وبعدها من هنا تحدد واحد جديد.", passNew:"اكتب باسكود الأدمن."});
 Object.assign(T.en, {about:"About the shop", abT:"About page", abEn:"About text (English)", abAr:"About text (Arabic)", abH:"Leave both empty and the link disappears from the site.", cpT:"Discount codes", addCp:"+ Add code", cpH:"A percentage or a fixed EGP amount, plus an optional minimum order. Switch the tick off to pause a code.", apply:"Apply", discount:"Discount", cpBad:"This code is not valid.", cpMin:"This code needs a bigger order.", cpOk:"Code applied.", cpPh:"Discount code", cpMinL:"Min order", cpOn:"Active"});
 Object.assign(T.ar, {about:"عن المتجر", abT:"صفحة عن المتجر", abEn:"نص عن المتجر (إنجليزي)", abAr:"نص عن المتجر (عربي)", abH:"لو سبت الاتنين فاضيين، اللينك بيختفي من الموقع.", cpT:"أكواد الخصم", addCp:"+ أضف كود", cpH:"نسبة % أو مبلغ ثابت بالجنيه، وحد أدنى للطلب لو حابب. شيل علامة الصح عشان توقف الكود.", apply:"تطبيق", discount:"الخصم", cpBad:"الكود ده مش موجود.", cpMin:"الكود ده محتاج طلب أكبر.", cpOk:"الكود اتطبق.", cpPh:"كود الخصم", cpMinL:"حد أدنى", cpOn:"شغال"});
-Object.assign(T.en, {setT:"Shop settings", saveSet:"Save settings", pwC:"Passcode to confirm", pwH:"Type it again so the changes can be saved."});
-Object.assign(T.ar, {setT:"إعدادات المتجر", saveSet:"حفظ الإعدادات", pwC:"الباسورد (للتأكيد)", pwH:"اكتبه تاني عشان نحفظ التعديلات."});
+Object.assign(T.en, {setT:"Shop settings", saveSet:"Save settings", setSaved:"Settings saved", repoFixL:"Repo name", repoNoName:"This token belongs to {u}, and there is no repo called {r} in that account. Type the repo name below.", repoNo:"There is no repo called {r} in {u}."});
+Object.assign(T.ar, {setT:"إعدادات المتجر", saveSet:"حفظ الإعدادات", setSaved:"الإعدادات اتحفظت", repoFixL:"اسم الريبو", repoNoName:"التوكن ده بتاع حساب {u}، ومفيش ريبو اسمه {r} في الحساب ده. اكتب اسم الريبو تحت.", repoNo:"مفيش ريبو اسمه {r} في {u}."});
 Object.assign(T.en, {synced:"Synced", unsynced:"Not synced yet", syncing:"Publishing…", syncedH:"Every change is live on the site", unsyncedH:"Saved on this phone only. It syncs to GitHub when the connection is back.", offWait:"No connection right now. Your changes are saved on this phone and will sync when the internet is back.", storeFull:"Storage is full: use smaller photos or image links.", ownL:"GitHub owner", repoL:"Repo", repoH:"The account and repo that hold the shop. Change them if you rename the repo.", repoNeed:"Enter the GitHub owner and the repo name."});
 Object.assign(T.ar, {synced:"متزامن", unsynced:"لسه متزامنش", syncing:"بيتنشر…", syncedH:"كل التعديلات ظاهرة على الموقع", unsyncedH:"محفوظ على الموبايل بس، وهيتزامن مع GitHub أول ما النت يرجع.", offWait:"مفيش نت دلوقتي. تعديلاتك محفوظة على الموبايل وهتتزامن أول ما النت يرجع.", storeFull:"المساحة اتملت: استخدم صور أصغر أو روابط صور.", ownL:"اسم الحساب على GitHub", repoL:"اسم الريبو", repoH:"اسم الحساب والريبو بتاع المتجر. غيّرهم لو غيّرت اسم الريبو.", repoNeed:"اكتب اسم الحساب واسم الريبو."});
 const VAULT_KEY = 'nova_vault';
@@ -1176,6 +1176,27 @@ async function openVault(pw) {
 }
 const ghFetch = (url, opt = {}, tok = adminToken) => fetch(url, {...opt, headers:{Accept:'application/vnd.github+json', Authorization:'Bearer ' + tok, ...(opt.body ? {'Content-Type':'application/json'} : {})}});
 const checkToken = async tok => { try { return (await ghFetch(apiBase(), {}, tok)).ok; } catch { return false; } };
+// who does this token belong to, and does that account have the repo?
+async function resolveRepo(tok, msg) {
+  let login = '';
+  try { const u = await ghFetch('https://api.github.com/user', {}, tok); if (u.ok) login = ((await u.json()).login || ''); } catch {}
+  if (!login) { msg.textContent = t('badTok'); return false; }
+  const rf = $('#aRepoFix');
+  const want = ((rf && rf.value || '').trim() || repoCfg.repo || GH_REPO_DEFAULT);
+  let name = '';
+  try { const r = await ghFetch(`https://api.github.com/repos/${login}/${want}`, {}, tok); if (r.ok) name = ((await r.json()).name || want); } catch {}
+  if (!name) {
+    if (rf) { rf.value = want; $('#aRepoFixRow').hidden = false; }
+    msg.textContent = t('repoNoName').replace('{u}', login).replace('{r}', want);
+    return false;
+  }
+  if ($('#aRepoFixRow')) $('#aRepoFixRow').hidden = true;
+  repoCfg = { owner: login, repo: name };
+  try { localStorage.setItem(REPO_KEY, JSON.stringify(repoCfg)); } catch {}
+  if ($('#aOwner')) $('#aOwner').value = login;
+  if ($('#aRepo')) $('#aRepo').value = name;
+  return true;
+}
 
 let adminUnlocked = false, adminPass = '', passNext = null;
 async function sha256(s) {
@@ -1214,9 +1235,9 @@ function openAdmin() { showAdmin(); }
 function showAdmin() {
   const has = !!localStorage.getItem(VAULT_KEY);
   $('#aSetup').hidden = has; $('#aTok').required = !has;
-  const pwKey = !has ? 'newPw' : (adminUnlocked ? 'pwC' : 'pw');
+  const pwKey = has ? 'pw' : 'newPw';
   $('#aPwL').dataset.i = pwKey; $('#aPwL').textContent = t(pwKey);
-  const pwH = $('#aPwH'); if (pwH) { pwH.textContent = t('pwH'); pwH.hidden = !adminUnlocked; }
+  $('#aPwRow').hidden = adminUnlocked; $('#aPw').required = !adminUnlocked;
   $('#aForget').hidden = !has;
   $('#aMsg').textContent = ''; $('#aPw').value = ''; $('#aTok').value = '';
   $('#aOwner').value = repoCfg.owner; $('#aRepo').value = repoCfg.repo;
@@ -1240,6 +1261,11 @@ $('#fAdmin').addEventListener('submit', async e => {
     const ow = ($('#aOwner').value || '').trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/.*$/, '');
     const rp = ($('#aRepo').value || '').trim().replace(/^https?:\/\/github\.com\/[^/]+\//i, '').replace(/\/.*$/, '');
     if (!ow || !rp) { msg.textContent = t('repoNeed'); return; }
+    if (adminUnlocked && (ow !== repoCfg.owner || rp !== repoCfg.repo)) {
+      let okRepo = false;
+      try { const r = await ghFetch(`https://api.github.com/repos/${ow}/${rp}`, {}, adminToken); okRepo = r.ok; } catch {}
+      if (!okRepo) { msg.textContent = t('repoNo').replace('{u}', ow).replace('{r}', rp); return; }
+    }
     repoCfg = { owner: ow, repo: rp };
     try { localStorage.setItem(REPO_KEY, JSON.stringify(repoCfg)); } catch {}
     const next = { phone: ($('#aPhone').value || '').replace(/[^0-9+]/g, ''), wa: ($('#aWa').value || '').replace(/[^0-9]/g, ''),
@@ -1250,14 +1276,20 @@ $('#fAdmin').addEventListener('submit', async e => {
     const ab = { en: ($('#aAbEn').value || '').trim(), ar: ($('#aAbAr').value || '').trim() };
     if (JSON.stringify(cps) !== JSON.stringify(shop.coupons || [])) { shop = Object.assign({}, shop, { coupons: cps }); markDirty(); }
     if (JSON.stringify(ab) !== JSON.stringify(shop.about || { en: '', ar: '' })) { shop = Object.assign({}, shop, { about: ab }); markDirty(); }
+    if (adminUnlocked) {
+      if ($('#dAdmin').open) $('#dAdmin').close();
+      applyLang(); toast(t('setSaved'));
+      return;
+    }
     let tok;
     if (setup) {
       tok = $('#aTok').value.trim();
       if (pw.length < 6) { msg.textContent = t('pwShort'); return; }
-      if (!await checkToken(tok)) { msg.textContent = t('badTok'); return; }
+      if (!await resolveRepo(tok, msg)) return;
       await sealToken(tok, pw);
     } else {
       try { tok = await openVault(pw); } catch { msg.textContent = t('wrongPw'); return; }
+      if (!await resolveRepo(tok, msg)) return;
     }
     adminToken = tok;
     const h = await sha256(pw);
