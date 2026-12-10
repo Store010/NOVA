@@ -1,6 +1,12 @@
 {
-  "shop": {"phone": "01000000000", "wa": "201000000000", "ig": "https://www.instagram.com/nova_store.egy1/", "tt": "https://www.tiktok.com/@nova_store.egy1", "fb": "https://www.facebook.com/profile.php?id=61595067384003"},
-  "updated": "2026-11-07T01:17:06.111Z",
+  "updated": "2026-12-10T19:55:43.638Z",
+  "shop": {
+    "phone": "01000000000",
+    "wa": "201000000000",
+    "ig": "https://www.instagram.com/nova_store.egy1/",
+    "tt": "https://www.tiktok.com/@nova_store.egy1",
+    "fb": "https://www.facebook.com/profile.php?id=61595067384003"
+  },
   "cats": [
     {
       "id": "skin",
@@ -45,10 +51,16 @@
       "g": "w",
       "price": 180,
       "color": "#26b899",
-      "img": "",
-      "z": 100,
+      "img": "images/gentle-face-wash-1796932535859-1.jpg",
+      "z": 169,
       "x": 50,
-      "y": 50
+      "y": 50,
+      "descEn": "hsgshvshsb",
+      "descAr": "تيتنؤوتمؤنن",
+      "imgs": [
+        "images/gentle-face-wash-1796932538389-2.jpg",
+        "images/gentle-face-wash-1796932540852-3.jpg"
+      ]
     },
     {
       "id": 3,
@@ -179,19 +191,6 @@
       "z": 100,
       "x": 50,
       "y": 50
-    },
-    {
-      "id": 1794014222880,
-      "en": "Test",
-      "ar": "تيست",
-      "cat": "acc",
-      "g": "u",
-      "img": "images/test-1794014223895.jpg",
-      "z": 100,
-      "x": 50,
-      "y": 50,
-      "price": 200,
-      "color": "#f2542d"
     }
   ]
 }
