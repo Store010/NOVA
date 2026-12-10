@@ -1,6 +1,13 @@
 {
-  "shop": {"phone": "01000000000", "wa": "201000000000", "ig": "https://www.instagram.com/nova_store.egy1/", "tt": "https://www.tiktok.com/@nova_store.egy1", "fb": "https://www.facebook.com/profile.php?id=61595067384003"},
-  "updated": "2026-11-07T01:17:06.111Z",
+  "updated": "2026-12-10T21:20:56.695Z",
+  "shop": {
+    "phone": "01000000000",
+    "wa": "201000000000",
+    "ig": "https://www.instagram.com/nova_store.egy1/",
+    "tt": "https://www.tiktok.com/@nova_store.egy1",
+    "fb": "https://www.facebook.com/profile.php?id=61595067384003",
+    "pass": "e8a813b0f2f55d316deac15886f22e6d24290d239901b49d9c18965c4ada106a"
+  },
   "cats": [
     {
       "id": "skin",
@@ -139,7 +146,15 @@
       "img": "",
       "z": 100,
       "x": 50,
-      "y": 50
+      "y": 50,
+      "descEn": "",
+      "descAr": "",
+      "sale": {
+        "label": "خصم راس السنة",
+        "color": "#e11d48",
+        "was": 300,
+        "now": 200
+      }
     },
     {
       "id": 10,
@@ -152,20 +167,9 @@
       "img": "",
       "z": 100,
       "x": 50,
-      "y": 50
-    },
-    {
-      "id": 11,
-      "en": "Signature cologne",
-      "ar": "كولونيا",
-      "cat": "cosm",
-      "g": "m",
-      "price": 480,
-      "color": "#1f5f73",
-      "img": "",
-      "z": 100,
-      "x": 50,
-      "y": 50
+      "y": 50,
+      "descEn": "",
+      "descAr": ""
     },
     {
       "id": 12,
@@ -179,19 +183,6 @@
       "z": 100,
       "x": 50,
       "y": 50
-    },
-    {
-      "id": 1794014222880,
-      "en": "Test",
-      "ar": "تيست",
-      "cat": "acc",
-      "g": "u",
-      "img": "images/test-1794014223895.jpg",
-      "z": 100,
-      "x": 50,
-      "y": 50,
-      "price": 200,
-      "color": "#f2542d"
     }
   ]
 }
