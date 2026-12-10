@@ -133,7 +133,8 @@ h2{font-size:clamp(2rem,4.4vw,2.9rem);font-weight:700;margin-bottom:6px;letter-s
 .card:hover .pic::before{transform:translateX(130%);transition:transform .9s}
 .ic{position:absolute;inset:0;margin:auto;width:44%;color:#fff;filter:drop-shadow(0 10px 16px #0005);transition:transform .6s var(--ease)}
 .card:hover .ic{transform:translateY(-8px) rotate(-6deg) scale(1.1)}
-.bd{position:absolute;top:12px;inset-inline-start:12px;z-index:3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--glass);backdrop-filter:blur(8px);color:var(--ink);font-size:1.05rem;border:1px solid var(--line)}
+.bd{position:absolute;top:12px;inset-inline-end:12px;z-index:3;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:999px;background:var(--glass);backdrop-filter:blur(8px);color:var(--ink);font-size:.66rem;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.bd i{font-style:normal;font-size:.92rem;line-height:1}
 .card .in{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font-size:1.1rem;font-weight:700}
 .price{font-weight:600;color:var(--gold);font-size:1.05rem;margin-top:auto}
@@ -247,7 +248,8 @@ h2{font-size:clamp(1.7rem,7.5vw,2.3rem)}
 .card .btn{padding:7px 8px;font-size:.82rem}
 .pic{aspect-ratio:1/1.05}
 .ic{width:46%}
-.bd{width:28px;height:28px;top:8px;inset-inline-start:8px;font-size:.9rem}
+.bd{width:auto;height:22px;padding:0 7px;top:8px;inset-inline-end:8px;font-size:.58rem;gap:3px}
+.bd i{font-size:.82rem}
 .steps{padding-block:44px}
 .steps ol{gap:24px}
 .steps li::before{font-size:3rem}
@@ -367,6 +369,19 @@ body.dragging .card.drag{opacity:.4}
 .szrow .sth{width:36px;height:36px;border-radius:10px;background-size:cover;background-position:center;border:1px solid var(--line);display:grid;place-items:center;font-size:.58rem;color:var(--mute);cursor:pointer;flex:none;text-align:center;line-height:1.1;padding:2px}
 .szrow button[data-xs]{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-size:.95rem;line-height:1;cursor:pointer;flex:none}
 .btn.mini{align-self:flex-start;padding:6px 12px;font-size:.78rem}
+
+
+@media(max-width:640px){
+  .bst{top:8px;inset-inline-end:8px}
+  .sale{font-size:.62rem;padding:4px 8px;max-width:50%}
+}
+
+.gline{display:flex;align-items:center;gap:4px;font-size:.68rem;font-weight:700;color:var(--mute);margin-top:4px;letter-spacing:.01em}
+.gline i{font-style:normal;font-size:.88rem;opacity:.9;line-height:1}
+@media(max-width:640px){.gline{font-size:.62rem;margin-top:2px}.gline i{font-size:.8rem}}
+.sale{position:absolute;top:12px;inset-inline-start:12px;z-index:3;color:#fff;font-weight:800;font-size:.7rem;padding:5px 10px;border-radius:999px;box-shadow:0 6px 16px #0003;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.price s{color:var(--mute);font-weight:600;text-decoration:line-through;margin-inline-end:6px;font-size:.85em}
+.vwas{color:var(--mute);font-weight:600;text-decoration:line-through;margin-inline-end:8px;font-size:.9rem}
 #dView{width:min(360px,88vw);margin:auto;max-height:86vh;padding:12px 12px 14px;border-radius:30px}
 #dView .vgal{margin-bottom:10px}
 #dView .vpic{aspect-ratio:1/1;border-radius:22px}
@@ -536,6 +551,9 @@ body.dragging .card.drag{opacity:.4}
   <label>↔<input type="range" id="pX" min="0" max="100" value="50"></label>
   <label>↕<input type="range" id="pY" min="0" max="100" value="50"></label>
   <label><span data-i="priceL"></span><input type="number" id="pPr" min="0" required></label>
+  <div class="rr"><label><span data-i="saleL"></span><input id="pSaleL" placeholder="خصم راس السنة"></label><label><span data-i="saleC"></span><input type="color" id="pSaleC" value="#e11d48"></label></div>
+  <div class="rr"><label><span data-i="saleWas"></span><input id="pSaleWas" type="number" min="0" inputmode="numeric"></label><label><span data-i="saleNow"></span><input id="pSaleNow" type="number" min="0" inputmode="numeric"></label></div>
+  <p class="sub" data-i="saleH"></p>
   <label><span data-i="color"></span><input type="color" id="pCol" value="#f2542d"></label>
   <div class="acts"><button type="button" class="btn" data-close data-i="cancel"></button><button class="btn hot" data-i="save"></button></div>
 </form></dialog>
@@ -709,6 +727,14 @@ const icon = id => `<svg class="ic" viewBox="0 0 64 64" fill="none" stroke="curr
 
 const vkey = (id, c, s) => (c || s) ? id + '~' + encodeURIComponent(c || '') + '~' + encodeURIComponent(s || '') : String(id);
 const vparse = k => { const a = String(k).split('~'); return { id: a[0], color: a[1] ? decodeURIComponent(a[1]) : '', size: a[2] ? decodeURIComponent(a[2]) : '' }; };
+const priceOf = p => (p && p.sale && +p.sale.now > 0) ? +p.sale.now : +p.price;
+const wasOf = p => (p && p.sale && +p.sale.now > 0) ? (+p.sale.was > 0 ? +p.sale.was : +p.price) : 0;
+const GEND = { w: ['♀', 'gWomen'], m: ['♂', 'gMen'], u: ['', 'gAll'] };
+const genderChip = p => { const g = GEND[p.g]; if (!g) return '';
+  return `<span class="bd" title="${t(g[1])}">${g[0] ? `<i>${g[0]}</i>` : ''}<span>${t(g[1])}</span></span>`; };
+const genderLine = p => { const g = GEND[p.g]; if (!g) return '';
+  return `<div class="gline">${g[0] ? `<i>${g[0]}</i>` : ''}<span>${t(g[1])}</span></div>`; };
+const saleBadge = p => (p && p.sale && String(p.sale.label || '').trim()) ? `<span class="sale" style="background:${esc(p.sale.color || '#e11d48')}">${esc(p.sale.label)}</span>` : '';
 const soldOut = p => p.stock !== undefined && p.stock !== null && p.stock !== '' && +p.stock <= 0;
 const colorOf = (p, n) => (p.colors || []).find(c => c.n === n) || null;
 const defaultColor = p => (p.colors && p.colors.length) ? p.colors[0].n : '';
@@ -744,13 +770,13 @@ function render() {
   const mi = cats.map(c => `<span>${esc(nm(c))} Ø</span>`).join('');
   $('#mq').innerHTML = mi + mi + mi + mi;
   const q = ($('#q').value || '').trim().toLowerCase();
-  const list = prods.filter(p => (cat === 'all' || p.cat === cat) && (gen === 'all' || !p.g || p.g === 'u' || p.g === gen) && (!q || (p.en + ' ' + p.ar).toLowerCase().includes(q)) && (!pMin || +p.price >= pMin) && (!pMax || +p.price <= pMax));
+  const list = prods.filter(p => (cat === 'all' || p.cat === cat) && (gen === 'all' || !p.g || p.g === 'u' || p.g === gen) && (!q || (p.en + ' ' + p.ar).toLowerCase().includes(q)) && (!pMin || priceOf(p) >= pMin) && (!pMax || priceOf(p) <= pMax));
   $('#grid').innerHTML = !ready ? `<div class="empty">${t('loading')}</div>` : list.length ? list.map((p, i) => `
     <article class="card${soldOut(p) ? ' sold' : ''}" data-v="${p.id}" style="--d:${i * 60}ms">
-      <div class="pic" style="${pic(p)}" role="img" aria-label="${esc(nm(p))}">${p.img ? '' : icon(p.cat)}${p.g === 'w' ? '<span class="bd">♀</span>' : p.g === 'm' ? '<span class="bd">♂</span>' : ''}${p.best ? `<span class="bst">${t('best')}</span>` : ''}${soldOut(p) ? `<span class="oos">${t('oos')}</span>` : ''}</div>
+      <div class="pic" style="${pic(p)}" role="img" aria-label="${esc(nm(p))}">${p.img ? '' : icon(p.cat)}${p.best ? `<span class="bst">${t('best')}</span>` : ''}${saleBadge(p)}${soldOut(p) ? `<span class="oos">${t('oos')}</span>` : ''}</div>
       <div class="in">
-        <h3>${esc(nm(p))}</h3>
-        <div class="price">${p.price} ${CURRENCY}</div>
+        <h3>${esc(nm(p))}</h3>${genderLine(p)}
+        <div class="price">${wasOf(p) > priceOf(p) ? `<s>${wasOf(p)}</s> ` : ''}${priceOf(p)} ${CURRENCY}</div>
         ${(p.colors && p.colors.length) ? `<div class="vsw">${p.colors.map(c => `<i style="background:${esc(c.h || '#ddd')}" title="${esc(c.n || '')}"></i>`).join('')}</div>` : ''}
         <div class="adm">${edit ? `<span class="grip" data-grip="${p.id}" role="button" aria-label="move" title="${t('moved')}">⠿</span>` : ''}<button data-e="${p.id}">${t('editB')}</button><button data-d="${p.id}">${t('del')}</button></div>
         ${soldOut(p) ? `<button class="btn fill" disabled>${t('oos')}</button>` : `<button class="btn fill" data-a="${vkey(p.id, defaultColor(p), defaultSize(p))}">${t('add')}</button>`}
@@ -769,7 +795,7 @@ function render() {
 let coupon = null;
 function cartTotals() {
   let sub = 0;
-  Object.entries(cart).forEach(([k, q]) => { const v = vparse(k), p = prods.find(x => x.id == v.id); if (p) sub += p.price * q; });
+  Object.entries(cart).forEach(([k, q]) => { const v = vparse(k), p = prods.find(x => x.id == v.id); if (p) sub += priceOf(p) * q; });
   let disc = 0;
   if (coupon) {
     if (coupon.min && sub < coupon.min) { coupon = null; $('#cpMsg').textContent = t('cpMin'); }
@@ -782,7 +808,7 @@ function renderCart() {
   Object.entries(cart).forEach(([k, q]) => {
     const v = vparse(k), p = prods.find(x => x.id == v.id); if (!p) return;
     const lab = vLabel(v);
-    h += `<div class="line"><b>${esc(nm(p))}${lab ? ` <i class="vlab">${esc(lab)}</i>` : ''}</b><button data-m="${esc(k)}">−</button><span>${q}</span><button data-p="${esc(k)}">+</button><span>${p.price * q}</span></div>`;
+    h += `<div class="line"><b>${esc(nm(p))}${lab ? ` <i class="vlab">${esc(lab)}</i>` : ''}</b><button data-m="${esc(k)}">−</button><span>${q}</span><button data-p="${esc(k)}">+</button><span>${priceOf(p) * q}</span></div>`;
   });
   $('#lines').innerHTML = h || `<p class="sub">${t('cartEmpty')}</p>`;
   const tt = cartTotals();
@@ -834,6 +860,10 @@ function openProd(p) {
   $('#pSizes').value = (p && p.sizes && p.sizes.length) ? p.sizes.join(', ') : '';
   $('#pZ').value = p ? p.z : 100; $('#pX').value = p ? p.x : 50; $('#pY').value = p ? p.y : 50;
   $('#pPr').value = p ? p.price : ''; $('#pCol').value = p ? p.color : '#f2542d';
+  const sl = (p && p.sale) || {};
+  $('#pSaleL').value = sl.label || ''; $('#pSaleC').value = /^#[0-9a-fA-F]{6}$/.test(sl.color || '') ? sl.color : '#e11d48';
+  $('#pSaleWas').value = (sl.was !== undefined && sl.was !== null) ? sl.was : '';
+  $('#pSaleNow').value = (sl.now !== undefined && sl.now !== null) ? sl.now : '';
   updPrev(); $('#dProd').showModal();
 }
 ['pUrl','pZ','pX','pY','pCol'].forEach(i => $('#' + i).addEventListener('input', updPrev));
@@ -982,6 +1012,8 @@ $('#fProd').addEventListener('submit', () => {
   if (extraImgs.length) o.imgs = extraImgs.slice();
   if ($('#pStock').value !== '') o.stock = Math.max(0, Math.round(+$('#pStock').value));
   if ($('#pBest').checked) o.best = true;
+  const slL = $('#pSaleL').value.trim(), slN = +$('#pSaleNow').value, slW = +$('#pSaleWas').value;
+  if (slL && slN > 0) o.sale = { label: slL, color: $('#pSaleC').value || '#e11d48', was: slW > 0 ? slW : o.price, now: slN };
   const sz = $('#pSizes').value.split(/[,،\n]/).map(x => x.trim()).filter(Boolean);
   const cl = editColors.filter(c => (c.n || '').trim() || c.img);
   if (sz.length && !cl.length) o.sizes = sz;
@@ -993,7 +1025,7 @@ $('#fProd').addEventListener('submit', () => {
   });
   if (editId) {
     const cur = prods.find(p => p.id === editId);
-    ['stock', 'best', 'sizes', 'colors', 'imgs'].forEach(k => { delete cur[k]; });
+    ['stock', 'best', 'sizes', 'colors', 'imgs', 'sale'].forEach(k => { delete cur[k]; });
     Object.assign(cur, o);
   } else prods.push({id: Date.now(), ...o});
   markDirty(); render();
@@ -1046,7 +1078,7 @@ function paintView() {
   if (!szs.length) vS = '';
   $('#vBody').innerHTML = `${vGal(p, galleryImgs(p, vC, vS))}
     <h3>${esc(nm(p))}</h3>
-    <div class="vprice">${p.price} ${CURRENCY}</div>
+    <div class="vprice">${wasOf(p) > priceOf(p) ? `<span class="vwas">${wasOf(p)}</span> ` : ''}${priceOf(p)} ${CURRENCY}</div>
     ${cols.length ? `<div class="vopt"><span class="vlab">${t('choose')}</span><div class="vsw">${cols.map(c => `<button type="button" class="swbtn ${c.n === vC ? 'on' : ''}" data-c="${esc(c.n)}"><i style="background:${esc(c.h || '#ddd')}"></i><span>${esc(c.n)}</span></button>`).join('')}</div></div>` : ''}
     ${szs.length ? `<div class="vopt"><span class="vlab">${t('chooseSize')}</span><div class="vsw">${szs.map(s => `<button type="button" class="szbtn ${s.n === vS ? 'on' : ''}" data-s="${esc(s.n)}">${esc(s.n)}</button>`).join('')}</div></div>` : ''}
     ${d ? `<p class="vdesc">${esc(d)}</p>` : ''}
@@ -1118,7 +1150,7 @@ $('#fCheck').addEventListener('submit', e => {
   e.preventDefault();
   if (placed) return;
   let m = `NØVA – ${t('order')}\n`;
-  Object.entries(cart).forEach(([k, q]) => { const v = vparse(k), p = prods.find(x => x.id == v.id); if (p) { const lab = vLabel(v); m += `• ${p.en}${lab ? ' (' + lab + ')' : ''} × ${q} = ${p.price * q} ${CURRENCY}\n`; } });
+  Object.entries(cart).forEach(([k, q]) => { const v = vparse(k), p = prods.find(x => x.id == v.id); if (p) { const lab = vLabel(v); m += `• ${p.en}${lab ? ' (' + lab + ')' : ''} × ${q} = ${priceOf(p) * q} ${CURRENCY}\n`; } });
   const tt = cartTotals();
   if (tt.disc && coupon) m += `\n${t('discount')} (${coupon.code}): -${tt.disc} ${CURRENCY}`;
   m += `\n${t('total')}: ${renderCart()} ${CURRENCY}\n${t('fName')}: ${$('#cN').value}\n${t('fAddr')}: ${$('#cA').value}\n${t('fTel')}: ${$('#cT').value}`;
@@ -1142,7 +1174,7 @@ function pfLabels() {
   $('#pfMaxV').textContent = (+$('#pfMax').value >= hi) ? t('pany') : (+$('#pfMax').value) + ' ' + CURRENCY;
 }
 function initPrice() {
-  const vals = prods.map(p => +p.price || 0).filter(v => v > 0);
+  const vals = prods.map(p => priceOf(p) || 0).filter(v => v > 0);
   const lo = 0, hi = Math.max(100, Math.ceil((Math.max.apply(null, vals.concat([0])) || 100) / 10) * 10);
   ['pfMin', 'pfMax'].forEach(id => { const el = $('#' + id); el.min = lo; el.max = hi; el.step = 10; });
   $('#pfMin').value = pMin || lo; $('#pfMax').value = pMax || hi;
@@ -1201,8 +1233,8 @@ Object.assign(T.en, {cod:"Cash on delivery", codPay:"You pay cash when the order
 Object.assign(T.ar, {cod:"الدفع عند الاستلام", codPay:"بتدفع كاش لما الطلب يوصلك.", dEn:"الوصف (إنجليزي)", dAr:"الوصف (عربي)", ph:"رقم تليفون المتجر", phH:"بيظهر في الفوتر. أرقام بس، ومتنساش الصفر الأول.", waL:"رقم واتساب (بكود الدولة)", igL:"لينك إنستجرام", ttL:"لينك تيك توك", fbL:"لينك فيسبوك", shopT:"بيانات المتجر (التليفون واللينكات)", shopH:"أي لينك تسيبه فاضي، زراره بيختفي من الموقع. واضغط نشر عشان يظهر للعملاء."});
 Object.assign(T.en, {details:"Details", moreImg:"More photos (optional)", moreH:"The main photo stays first in the gallery. Extra photos follow in the order you add them.", rm:"Remove"});
 Object.assign(T.ar, {details:"التفاصيل", moreImg:"صور إضافية (اختياري)", moreH:"الصورة الأساسية بتفضل أول واحدة في المعرض، وبعدها الصور الإضافية بترتيب إضافتك.", rm:"شيل"});
-Object.assign(T.en, {best:"Best seller", oos:"Sold out", vOut:"Sold out for now.", choose:"Colour", chooseSize:"Size", price:"Price", pfrom:"From", pto:"To", preset:"Clear", pany:"Any", stockL:"Stock (empty = unlimited)", sizesL:"Sizes (only when there are no colours)", sizeN:"Size", addSize:"+ Add size", bestL:"Mark as best seller", colorsL:"Colours (each with its own photo)", addColor:"+ Add colour", colorN:"Colour name", moved:"Order saved"});
-Object.assign(T.ar, {best:"الأكثر مبيعًا", oos:"خلص", vOut:"خلص حاليًا.", choose:"اللون", chooseSize:"المقاس", price:"السعر", pfrom:"من", pto:"لـ", preset:"مسح", pany:"الكل", stockL:"الكمية المتاحة (فاضي = مفتوح)", sizesL:"المقاسات (لما مفيش ألوان)", sizeN:"المقاس", addSize:"+ أضف مقاس", bestL:"علّمه كالأكثر مبيعًا", colorsL:"الألوان (كل لون بصورته)", addColor:"+ أضف لون", colorN:"اسم اللون", moved:"الترتيب اتحفظ"});
+Object.assign(T.en, {gWomen:"Women", gMen:"Men", gAll:"Unisex", saleL:"Sale label", saleC:"Flag colour", saleWas:"Price before", saleNow:"Price now", saleH:"Leave the label empty to switch the offer off.", was:"was", best:"Best seller", oos:"Sold out", vOut:"Sold out for now.", choose:"Colour", chooseSize:"Size", price:"Price", pfrom:"From", pto:"To", preset:"Clear", pany:"Any", stockL:"Stock (empty = unlimited)", sizesL:"Sizes (only when there are no colours)", sizeN:"Size", addSize:"+ Add size", bestL:"Mark as best seller", colorsL:"Colours (each with its own photo)", addColor:"+ Add colour", colorN:"Colour name", moved:"Order saved"});
+Object.assign(T.ar, {gWomen:"نساء", gMen:"رجال", gAll:"للجنسين", saleL:"اسم العرض", saleC:"لون العلم", saleWas:"السعر قبل", saleNow:"السعر بعد", saleH:"سيب اسم العرض فاضي عشان توقف الخصم.", was:"كان", best:"الأكثر مبيعًا", oos:"خلص", vOut:"خلص حاليًا.", choose:"اللون", chooseSize:"المقاس", price:"السعر", pfrom:"من", pto:"لـ", preset:"مسح", pany:"الكل", stockL:"الكمية المتاحة (فاضي = مفتوح)", sizesL:"المقاسات (لما مفيش ألوان)", sizeN:"المقاس", addSize:"+ أضف مقاس", bestL:"علّمه كالأكثر مبيعًا", colorsL:"الألوان (كل لون بصورته)", addColor:"+ أضف لون", colorN:"اسم اللون", moved:"الترتيب اتحفظ"});
 Object.assign(T.en, {passT:"Admin passcode", passPh:"Passcode", passSet:"The passcode you choose now is the admin passcode. You will be asked for it before any setting or edit control opens.", passRep:"Repeat the passcode", passShort:"At least 4 characters.", passDiff:"The two passcodes are not the same.", passWrong:"Wrong passcode.", passGo:"Enter", passNote:"It is saved as a scrambled hash inside products.json, so it travels with the shop and works on any device. If you forget it: open products.json on GitHub, delete the pass line, then set a new one here.", passNew:"Enter the admin passcode."});
 Object.assign(T.ar, {passT:"باسكود الأدمن", passPh:"الباسكود", passSet:"الباسورد اللي بتحدده دلوقتي هو باسكود الأدمن. هيتطلب منك قبل أي إعداد أو أي أداة تعديل تفتح.", passRep:"أعد كتابة الباسكود", passShort:"٤ حروف على الأقل.", passDiff:"الباسكودين مش زي بعض.", passWrong:"الباسكود غلط.", passGo:"دخول", passNote:"بيتحفظ كـ hash مشفّر جوه products.json، فبيمشي مع المتجر وبيشتغل على أي جهاز. لو نسيته: افتح products.json على جيت هاب، امسح سطر pass، وبعدها من هنا تحدد واحد جديد.", passNew:"اكتب باسكود الأدمن."});
 Object.assign(T.en, {about:"About the shop", abT:"About page", abEn:"About text (English)", abAr:"About text (Arabic)", abH:"Leave both empty and the link disappears from the site.", cpT:"Discount codes", addCp:"+ Add code", cpH:"A percentage or a fixed EGP amount, plus an optional minimum order. Switch the tick off to pause a code.", apply:"Apply", discount:"Discount", cpBad:"This code is not valid.", cpMin:"This code needs a bigger order.", cpOk:"Code applied.", cpPh:"Discount code", cpMinL:"Min order", cpOn:"Active"});
