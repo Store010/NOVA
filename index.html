@@ -358,6 +358,26 @@ body.dragging .card.drag{opacity:.4}
 .cpb .cpf{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 .cpb .cpf i{font-style:normal;font-size:.62rem;opacity:.62;text-align:center;line-height:1}
 .cpb .cpf .cv,.cpb .cpf .cm{width:100%}
+.clrrow{flex-direction:column;align-items:stretch;gap:6px;border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:8px}
+.clrhead{display:flex;align-items:center;gap:8px}
+.clrhead .cn{flex:1;min-width:0}
+.szl{display:flex;flex-direction:column;gap:6px;padding-inline-start:10px;border-inline-start:2px solid var(--line)}
+.szrow{display:flex;align-items:center;gap:6px}
+.szrow .sn{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surf2);color:var(--ink);font:inherit;font-size:.85rem}
+.szrow .sth{width:36px;height:36px;border-radius:10px;background-size:cover;background-position:center;border:1px solid var(--line);display:grid;place-items:center;font-size:.58rem;color:var(--mute);cursor:pointer;flex:none;text-align:center;line-height:1.1;padding:2px}
+.szrow button[data-xs]{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-size:.95rem;line-height:1;cursor:pointer;flex:none}
+.btn.mini{align-self:flex-start;padding:6px 12px;font-size:.78rem}
+#dView{width:min(360px,88vw);margin:auto;max-height:86vh;padding:12px 12px 14px;border-radius:30px}
+#dView .vgal{margin-bottom:10px}
+#dView .vpic{aspect-ratio:1/1;border-radius:22px}
+#dView h3{font-size:1.2rem;text-align:center;margin-bottom:4px}
+#dView .vprice{text-align:center;font-size:1.02rem;margin-bottom:8px}
+#dView .vopt{margin-bottom:8px}
+#dView .vlab{font-size:.75rem}
+#dView .vdesc{font-size:.88rem;line-height:1.6;text-align:center;margin-bottom:10px}
+#dView .acts{justify-content:center;gap:8px;margin-top:4px}
+#dView .acts .btn{padding:11px 16px;font-size:.9rem}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d0814">
@@ -692,11 +712,22 @@ const vparse = k => { const a = String(k).split('~'); return { id: a[0], color: 
 const soldOut = p => p.stock !== undefined && p.stock !== null && p.stock !== '' && +p.stock <= 0;
 const colorOf = (p, n) => (p.colors || []).find(c => c.n === n) || null;
 const defaultColor = p => (p.colors && p.colors.length) ? p.colors[0].n : '';
-const defaultSize = p => (p.sizes && p.sizes.length) ? p.sizes[0] : '';
-const galleryImgs = (p, cName) => {
+// sizes live under a colour: [{n, img}]. Older products keep a flat sizes list, which applies to every colour.
+const sizeList = (p, cName) => {
   const c = colorOf(p, cName);
-  if (c) { const a = [c.img, ...(c.imgs || [])].filter(Boolean); if (a.length) return a; }
-  return [p.img, ...(p.imgs || [])].filter(Boolean);
+  const legacy = (p.sizes || []).map(s => ({ n: s, img: '' }));
+  if (c && Array.isArray(c.sizes)) return c.sizes.map(s => typeof s === 'string' ? { n: s, img: '' } : s).filter(s => s && s.n);
+  return legacy;
+};
+const defaultSize = (p, cName) => { const l = sizeList(p, cName === undefined ? defaultColor(p) : cName); return l.length ? l[0].n : ''; };
+const galleryImgs = (p, cName, sName) => {
+  const s = sizeList(p, cName).find(x => x.n === sName);
+  const c = colorOf(p, cName);
+  const out = [];
+  if (s && s.img) out.push(s.img);
+  if (c) [c.img, ...(c.imgs || [])].filter(Boolean).forEach(u => out.push(u));
+  if (!out.length) [p.img, ...(p.imgs || [])].filter(Boolean).forEach(u => out.push(u));
+  return out.filter((u, i) => out.indexOf(u) === i);
 };
 const vLabel = v => [v.color, v.size].filter(Boolean).join(' · ');
 
@@ -794,7 +825,10 @@ function openProd(p) {
   $('#pG').value = p ? (p.g || 'u') : (gen !== 'all' ? gen : 'u');
   $('#pUrl').value = p ? p.img : ''; $('#pFile').value = '';
   extraImgs = p && Array.isArray(p.imgs) ? p.imgs.slice() : []; $('#pFiles').value = ''; renderMore();
-  editColors = p && Array.isArray(p.colors) ? p.colors.map(c => Object.assign({}, c)) : []; renderClr();
+  editColors = p && Array.isArray(p.colors) ? p.colors.map(c => Object.assign({}, c)) : [];
+  if (editColors.length) { const legacy = (p && Array.isArray(p.sizes)) ? p.sizes : [];
+    editColors.forEach(c => { if (!Array.isArray(c.sizes)) c.sizes = legacy.map(n => ({ n, img: '' })); }); }
+  renderClr();
   $('#pStock').value = (p && p.stock !== undefined && p.stock !== null) ? p.stock : '';
   $('#pBest').checked = !!(p && p.best);
   $('#pSizes').value = (p && p.sizes && p.sizes.length) ? p.sizes.join(', ') : '';
@@ -825,11 +859,21 @@ function shrinkImg(f) {
   });
 }
 function renderClr() {
-  $('#pClr').innerHTML = editColors.map((c, i) => `<div class="clrrow" data-i="${i}">
-    <input class="cn" value="${esc(c.n || '')}" placeholder="${t('colorN')}">
-    <input class="ch" type="color" value="${/^#[0-9a-fA-F]{6}$/.test(c.h || '') ? c.h : '#f2c7d8'}">
-    <label class="cth" style="${c.img ? `background-image:url('${esc(String(imgCache[c.img] || c.img).replace(/'/g, '%27'))}')` : ''}" title="${t('photo')}"><input type="file" class="cf" accept="image/*" hidden>${c.img ? '' : t('photo')}</label>
-    <button type="button" data-x="${i}" aria-label="${t('del')}">&times;</button></div>`).join('');
+  $('#pClr').innerHTML = editColors.map((c, i) => {
+    const szs = Array.isArray(c.sizes) ? c.sizes : [];
+    return `<div class="clrrow" data-i="${i}">
+    <div class="clrhead">
+      <input class="cn" value="${esc(c.n || '')}" placeholder="${t('colorN')}">
+      <input class="ch" type="color" value="${/^#[0-9a-fA-F]{6}$/.test(c.h || '') ? c.h : '#f2c7d8'}">
+      <label class="cth" style="${c.img ? `background-image:url('${esc(String(imgCache[c.img] || c.img).replace(/'/g, '%27'))}')` : ''}" title="${t('photo')}"><input type="file" class="cf" accept="image/*" hidden>${c.img ? '' : t('photo')}</label>
+      <button type="button" data-x="${i}" aria-label="${t('del')}">&times;</button>
+    </div>
+    <div class="szl">${szs.map((s, j) => `<div class="szrow" data-i="${i}" data-j="${j}">
+      <input class="sn" value="${esc(s.n || '')}" placeholder="${t('sizeN')}">
+      <label class="sth" style="${s.img ? `background-image:url('${esc(String(imgCache[s.img] || s.img).replace(/'/g, '%27'))}')` : ''}" title="${t('photo')}"><input type="file" class="sf" accept="image/*" hidden>${s.img ? '' : t('photo')}</label>
+      <button type="button" data-xs="${j}" aria-label="${t('del')}">&times;</button></div>`).join('')}<button type="button" class="btn mini" data-adds="${i}">${t('addSize')}</button></div>
+    </div>`;
+  }).join('');
 }
 function renderCp() {
   $('#cpList').innerHTML = editCoupons.map((c, i) => `<div class="cpr" data-cp="${i}">
@@ -866,15 +910,30 @@ $('#pClr').addEventListener('input', e => {
   const i = +row.dataset.i;
   if (e.target.classList.contains('cn')) editColors[i].n = e.target.value;
   if (e.target.classList.contains('ch')) editColors[i].h = e.target.value;
+  const sr = e.target.closest('.szrow');
+  if (sr && e.target.classList.contains('sn')) {
+    const j = +sr.dataset.j; editColors[i].sizes = editColors[i].sizes || [];
+    if (editColors[i].sizes[j]) editColors[i].sizes[j].n = e.target.value;
+  }
 });
 $('#pClr').addEventListener('change', async e => {
-  if (!e.target.classList.contains('cf')) return;
+  const isC = e.target.classList.contains('cf'), isS = e.target.classList.contains('sf');
+  if (!isC && !isS) return;
   const row = e.target.closest('.clrrow'); const f = e.target.files[0]; if (!row || !f) return;
-  editColors[+row.dataset.i].img = await shrinkImg(f); renderClr();
+  const i = +row.dataset.i;
+  if (isC) { editColors[i].img = await shrinkImg(f); }
+  else {
+    const sr = e.target.closest('.szrow'); const j = +sr.dataset.j;
+    editColors[i].sizes = editColors[i].sizes || [];
+    if (editColors[i].sizes[j]) editColors[i].sizes[j].img = await shrinkImg(f);
+  }
+  renderClr();
 });
 $('#pClr').addEventListener('click', e => {
-  const b = e.target.closest('[data-x]'); if (!b) return;
-  editColors.splice(+b.dataset.x, 1); renderClr();
+  const adds = e.target.closest('[data-adds]'), xs = e.target.closest('[data-xs]'), b = e.target.closest('[data-x]');
+  if (adds) { const i = +adds.dataset.adds; editColors[i].sizes = editColors[i].sizes || []; editColors[i].sizes.push({ n: '', img: '' }); renderClr(); return; }
+  if (xs) { const row = e.target.closest('.clrrow'); const i = +row.dataset.i; (editColors[i].sizes || []).splice(+xs.dataset.xs, 1); renderClr(); return; }
+  if (b) { editColors.splice(+b.dataset.x, 1); renderClr(); }
 });
 
 $('#pMore').addEventListener('click', e => {
@@ -924,9 +983,14 @@ $('#fProd').addEventListener('submit', () => {
   if ($('#pStock').value !== '') o.stock = Math.max(0, Math.round(+$('#pStock').value));
   if ($('#pBest').checked) o.best = true;
   const sz = $('#pSizes').value.split(/[,،\n]/).map(x => x.trim()).filter(Boolean);
-  if (sz.length) o.sizes = sz;
   const cl = editColors.filter(c => (c.n || '').trim() || c.img);
-  if (cl.length) o.colors = cl.map(c => ({ n: (c.n || '').trim() || '—', h: c.h || '#f2c7d8', img: c.img || '' }));
+  if (sz.length && !cl.length) o.sizes = sz;
+  if (cl.length) o.colors = cl.map(c => {
+    const r = { n: (c.n || '').trim() || '—', h: c.h || '#f2c7d8', img: c.img || '' };
+    const ss = (Array.isArray(c.sizes) ? c.sizes : []).map(s => ({ n: (s.n || '').trim(), img: s.img || '' })).filter(s => s.n);
+    if (ss.length) r.sizes = ss;
+    return r;
+  });
   if (editId) {
     const cur = prods.find(p => p.id === editId);
     ['stock', 'best', 'sizes', 'colors', 'imgs'].forEach(k => { delete cur[k]; });
@@ -970,25 +1034,27 @@ function openAbout() {
 
 function openView(p) {
   if (!p) return;
-  vP = p; vC = defaultColor(p); vS = defaultSize(p);
+  vP = p; vC = defaultColor(p); vS = defaultSize(p, vC);
   paintView();
   $('#dView').showModal();
 }
 function paintView() {
   const p = vP; if (!p) return;
   const d = lang === 'ar' ? (p.descAr || p.descEn || '') : (p.descEn || p.descAr || '');
-  const cols = p.colors || [], szs = p.sizes || [], out = soldOut(p);
-  $('#vBody').innerHTML = `${vGal(p, galleryImgs(p, vC))}
+  const cols = p.colors || [], szs = sizeList(p, vC), out = soldOut(p);
+  if (szs.length && !szs.some(x => x.n === vS)) vS = szs[0].n;
+  if (!szs.length) vS = '';
+  $('#vBody').innerHTML = `${vGal(p, galleryImgs(p, vC, vS))}
     <h3>${esc(nm(p))}</h3>
     <div class="vprice">${p.price} ${CURRENCY}</div>
     ${cols.length ? `<div class="vopt"><span class="vlab">${t('choose')}</span><div class="vsw">${cols.map(c => `<button type="button" class="swbtn ${c.n === vC ? 'on' : ''}" data-c="${esc(c.n)}"><i style="background:${esc(c.h || '#ddd')}"></i><span>${esc(c.n)}</span></button>`).join('')}</div></div>` : ''}
-    ${szs.length ? `<div class="vopt"><span class="vlab">${t('chooseSize')}</span><div class="vsw">${szs.map(s => `<button type="button" class="szbtn ${s === vS ? 'on' : ''}" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>` : ''}
+    ${szs.length ? `<div class="vopt"><span class="vlab">${t('chooseSize')}</span><div class="vsw">${szs.map(s => `<button type="button" class="szbtn ${s.n === vS ? 'on' : ''}" data-s="${esc(s.n)}">${esc(s.n)}</button>`).join('')}</div></div>` : ''}
     ${d ? `<p class="vdesc">${esc(d)}</p>` : ''}
     ${out ? `<p class="vdesc">${t('vOut')}</p>` : ''}
     <div class="acts"><button type="button" class="btn" data-close>${t('keep')}</button>${out ? `<button type="button" class="btn hot" disabled>${t('oos')}</button>` : `<button type="button" class="btn hot" data-va="${vkey(p.id, vC, vS)}">${t('add')}</button>`}</div>`;
   $('#vBody').onclick = e => {
     const c = e.target.closest('[data-c]'), s = e.target.closest('[data-s]');
-    if (c) { vC = c.dataset.c; paintView(); }
+    if (c) { vC = c.dataset.c; vS = defaultSize(p, vC); paintView(); }
     else if (s) { vS = s.dataset.s; paintView(); }
   };
   vWire();
@@ -1135,8 +1201,8 @@ Object.assign(T.en, {cod:"Cash on delivery", codPay:"You pay cash when the order
 Object.assign(T.ar, {cod:"الدفع عند الاستلام", codPay:"بتدفع كاش لما الطلب يوصلك.", dEn:"الوصف (إنجليزي)", dAr:"الوصف (عربي)", ph:"رقم تليفون المتجر", phH:"بيظهر في الفوتر. أرقام بس، ومتنساش الصفر الأول.", waL:"رقم واتساب (بكود الدولة)", igL:"لينك إنستجرام", ttL:"لينك تيك توك", fbL:"لينك فيسبوك", shopT:"بيانات المتجر (التليفون واللينكات)", shopH:"أي لينك تسيبه فاضي، زراره بيختفي من الموقع. واضغط نشر عشان يظهر للعملاء."});
 Object.assign(T.en, {details:"Details", moreImg:"More photos (optional)", moreH:"The main photo stays first in the gallery. Extra photos follow in the order you add them.", rm:"Remove"});
 Object.assign(T.ar, {details:"التفاصيل", moreImg:"صور إضافية (اختياري)", moreH:"الصورة الأساسية بتفضل أول واحدة في المعرض، وبعدها الصور الإضافية بترتيب إضافتك.", rm:"شيل"});
-Object.assign(T.en, {best:"Best seller", oos:"Sold out", vOut:"Sold out for now.", choose:"Colour", chooseSize:"Size", price:"Price", pfrom:"From", pto:"To", preset:"Clear", pany:"Any", stockL:"Stock (empty = unlimited)", sizesL:"Sizes (comma separated)", bestL:"Mark as best seller", colorsL:"Colours (each with its own photo)", addColor:"+ Add colour", colorN:"Colour name", moved:"Order saved"});
-Object.assign(T.ar, {best:"الأكثر مبيعًا", oos:"خلص", vOut:"خلص حاليًا.", choose:"اللون", chooseSize:"المقاس", price:"السعر", pfrom:"من", pto:"لـ", preset:"مسح", pany:"الكل", stockL:"الكمية المتاحة (فاضي = مفتوح)", sizesL:"المقاسات (بينهم فاصلة)", bestL:"علّمه كالأكثر مبيعًا", colorsL:"الألوان (كل لون بصورته)", addColor:"+ أضف لون", colorN:"اسم اللون", moved:"الترتيب اتحفظ"});
+Object.assign(T.en, {best:"Best seller", oos:"Sold out", vOut:"Sold out for now.", choose:"Colour", chooseSize:"Size", price:"Price", pfrom:"From", pto:"To", preset:"Clear", pany:"Any", stockL:"Stock (empty = unlimited)", sizesL:"Sizes (only when there are no colours)", sizeN:"Size", addSize:"+ Add size", bestL:"Mark as best seller", colorsL:"Colours (each with its own photo)", addColor:"+ Add colour", colorN:"Colour name", moved:"Order saved"});
+Object.assign(T.ar, {best:"الأكثر مبيعًا", oos:"خلص", vOut:"خلص حاليًا.", choose:"اللون", chooseSize:"المقاس", price:"السعر", pfrom:"من", pto:"لـ", preset:"مسح", pany:"الكل", stockL:"الكمية المتاحة (فاضي = مفتوح)", sizesL:"المقاسات (لما مفيش ألوان)", sizeN:"المقاس", addSize:"+ أضف مقاس", bestL:"علّمه كالأكثر مبيعًا", colorsL:"الألوان (كل لون بصورته)", addColor:"+ أضف لون", colorN:"اسم اللون", moved:"الترتيب اتحفظ"});
 Object.assign(T.en, {passT:"Admin passcode", passPh:"Passcode", passSet:"The passcode you choose now is the admin passcode. You will be asked for it before any setting or edit control opens.", passRep:"Repeat the passcode", passShort:"At least 4 characters.", passDiff:"The two passcodes are not the same.", passWrong:"Wrong passcode.", passGo:"Enter", passNote:"It is saved as a scrambled hash inside products.json, so it travels with the shop and works on any device. If you forget it: open products.json on GitHub, delete the pass line, then set a new one here.", passNew:"Enter the admin passcode."});
 Object.assign(T.ar, {passT:"باسكود الأدمن", passPh:"الباسكود", passSet:"الباسورد اللي بتحدده دلوقتي هو باسكود الأدمن. هيتطلب منك قبل أي إعداد أو أي أداة تعديل تفتح.", passRep:"أعد كتابة الباسكود", passShort:"٤ حروف على الأقل.", passDiff:"الباسكودين مش زي بعض.", passWrong:"الباسكود غلط.", passGo:"دخول", passNote:"بيتحفظ كـ hash مشفّر جوه products.json، فبيمشي مع المتجر وبيشتغل على أي جهاز. لو نسيته: افتح products.json على جيت هاب، امسح سطر pass، وبعدها من هنا تحدد واحد جديد.", passNew:"اكتب باسكود الأدمن."});
 Object.assign(T.en, {about:"About the shop", abT:"About page", abEn:"About text (English)", abAr:"About text (Arabic)", abH:"Leave both empty and the link disappears from the site.", cpT:"Discount codes", addCp:"+ Add code", cpH:"A percentage or a fixed EGP amount, plus an optional minimum order. Switch the tick off to pause a code.", apply:"Apply", discount:"Discount", cpBad:"This code is not valid.", cpMin:"This code needs a bigger order.", cpOk:"Code applied.", cpPh:"Discount code", cpMinL:"Min order", cpOn:"Active"});
@@ -1343,7 +1409,10 @@ async function publish() {
       const slots = [];
       if (p.img) slots.push({ get: () => p.img, set: v => { p.img = v; } });
       (p.imgs || []).forEach((_, i) => slots.push({ get: () => p.imgs[i], set: v => { p.imgs[i] = v; } }));
-      (p.colors || []).forEach((_, i) => { if (p.colors[i] && p.colors[i].img) slots.push({ get: () => p.colors[i].img, set: v => { p.colors[i].img = v; } }); });
+      (p.colors || []).forEach(c => { if (!c) return;
+        if (c.img) slots.push({ get: () => c.img, set: v => { c.img = v; } });
+        (c.sizes || []).forEach(s => { if (s && s.img) slots.push({ get: () => s.img, set: v => { s.img = v; } }); });
+      });
       for (const slot of slots) {
         const cur = slot.get() || '';
         const m = /^data:image\/(\w+);base64,/.exec(cur);
