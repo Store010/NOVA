@@ -10,3 +10,8 @@ works with no connection.
 
 This app has its own install id and its own cache namespace (pwa-nova-store-*), so it can sit
 next to the other apps on the same account without clashing.
+
+Social preview: the file og-image.png in this folder is the picture shown when the link is
+shared (WhatsApp / Facebook / Twitter). Its address is written in index.html as
+https://zeyadtests.github.io/NOVA/og-image.png - if you rename the repo, edit that line
+(and og:url next to it) or the preview picture will stop loading.

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -273,6 +273,38 @@ dialog{padding:20px;border-radius:22px}
  body.edit #chips{flex-wrap:wrap;overflow-x:visible;margin-inline:0;padding-inline:0;gap:8px}
  body.edit #chips .btn{flex:0 0 auto}
 }
+
+textarea{width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surf2);color:var(--ink);font:inherit;resize:vertical;min-height:62px}
+.fph{color:var(--mute);text-decoration:none;margin-inline-start:14px;font-weight:600;direction:ltr;display:inline-block;transition:color .25s}
+.fph:hover{color:var(--ink)}
+#dView{width:min(430px,94vw)}
+.vpic{aspect-ratio:4/3;border-radius:20px;overflow:hidden;display:grid;place-items:center;margin-bottom:14px;background-size:cover;background-position:center}
+.vpic .ic{width:64px;height:64px;opacity:.85}
+.vprice{color:var(--gold);font-weight:800;font-size:1.15rem;margin:2px 0 10px}
+.vdesc{color:var(--mute);font-size:.95rem;line-height:1.75;margin:0 0 16px;white-space:pre-line}
+.card{cursor:pointer}
+.cod{display:flex;align-items:center;gap:8px;background:var(--surf2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:12px;font-weight:700;font-size:.92rem;color:var(--ink)}
+.cod::before{content:"\2713";color:var(--gold);font-weight:800}
+.shp{margin-top:12px;border:1px solid var(--line);border-radius:16px;padding:0 14px}
+.shp summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--mute)}
+@media(max-width:900px){.fabs .mini{display:none}#grid{padding-bottom:64px}}
+
+.vgal{position:relative;margin-bottom:14px}
+.vtrk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+.vtrk::-webkit-scrollbar{display:none}
+.vtrk .vpic{flex:0 0 100%;scroll-snap-align:center;margin:0;border-radius:20px}
+.vnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--ink);display:grid;place-items:center;font-size:1.35rem;line-height:1;cursor:pointer;opacity:.94;padding:0 0 3px}
+.vnav.p{inset-inline-start:10px}
+.vnav.n{inset-inline-end:10px}
+.vdots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.vdots i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block;transition:width .25s,background .25s}
+.vdots i.on{background:var(--gold);width:18px;border-radius:4px}
+@media(max-width:760px){.vnav{display:none}}
+.card .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--mute);margin-top:4px;padding:7px 8px;font-size:.8rem;font-weight:600}
+.card .btn.ghost:hover{color:var(--ink);border-color:var(--gold)}
+.more{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 2px}
+.more .th{position:relative;width:64px;height:64px;border-radius:12px;background-size:cover;background-position:center;border:1px solid var(--line)}
+.more .th button{position:absolute;top:-7px;inset-inline-end:-7px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-size:.95rem;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d0814">
@@ -281,6 +313,23 @@ dialog{padding:20px;border-radius:22px}
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NØVA">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="نوفا (NØVA) – مستحضرات عناية بالبشرة والشعر والمكياج، توصيل لكل محافظات مصر والدفع عند الاستلام.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØVA">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://zeyadtests.github.io/NOVA/">
+<meta property="og:title" content="NØVA – Skincare, hair care &amp; cosmetics">
+<meta property="og:description" content="نوفا (NØVA) – مستحضرات عناية بالبشرة والشعر والمكياج، توصيل لكل محافظات مصر والدفع عند الاستلام.">
+<meta property="og:image" content="https://zeyadtests.github.io/NOVA/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NØVA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NØVA – Skincare, hair care &amp; cosmetics">
+<meta name="twitter:description" content="مستحضرات عناية بالبشرة والشعر والمكياج – الدفع عند الاستلام.">
+<meta name="twitter:image" content="https://zeyadtests.github.io/NOVA/og-image.png">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -326,7 +375,7 @@ dialog{padding:20px;border-radius:22px}
       <a data-soc="ig" aria-label="Instagram" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg></a>
       <a data-soc="fb" aria-label="Facebook" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg></a>
     </div>
-    <div class="perks"><span data-i="pk1"></span><span data-i="pk2"></span><span data-i="pk3"></span></div>
+    <div class="perks"><span data-i="cod"></span><span data-i="pk1"></span><span data-i="pk2"></span><span data-i="pk3"></span></div>
   </div>
   <svg class="art" viewBox="0 0 380 360" aria-hidden="true">
     <circle cx="190" cy="185" r="130" fill="url(#gg)"/>
@@ -370,7 +419,7 @@ dialog{padding:20px;border-radius:22px}
 </main>
 
 <footer><div class="wrap">
-  <span class="fb"><b class="fmark">Ø</b><span data-i="foot"></span><button type="button" class="alock" id="adminLink" aria-label="Admin" title="Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></span>
+  <span class="fb"><b class="fmark">Ø</b><span data-i="foot"></span><a class="fph" id="fphone" href="#"></a><button type="button" class="alock" id="adminLink" aria-label="Admin" title="Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></span>
   <div class="fsoc">
     <a data-soc="wa" aria-label="WhatsApp" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg></a>
     <a data-soc="tt" aria-label="TikTok" target="_blank" rel="noopener"><svg><use href="#i-tt"/></svg></a>
@@ -390,10 +439,15 @@ dialog{padding:20px;border-radius:22px}
   <h3 data-i="addP"></h3>
   <label><span data-i="nEn"></span><input id="pEn" required></label>
   <label><span data-i="nAr"></span><input id="pAr" dir="rtl"></label>
+  <label><span data-i="dEn"></span><textarea id="pDEn" rows="3"></textarea></label>
+  <label><span data-i="dAr"></span><textarea id="pDAr" rows="3" dir="rtl"></textarea></label>
   <label><span data-i="catL"></span><select id="pCat"></select></label>
   <label><span data-i="gL"></span><select id="pG"><option value="u" data-i="gU"></option><option value="w" data-i="gW"></option><option value="m" data-i="gM"></option></select></label>
   <label><span data-i="photo"></span><input type="file" id="pFile" accept="image/*"></label>
   <label><span data-i="link"></span><input id="pUrl" placeholder="https://"></label>
+  <label><span data-i="moreImg"></span><input id="pFiles" type="file" accept="image/*" multiple></label>
+  <div class="more" id="pMore"></div>
+  <p class="sub" data-i="moreH"></p>
   <div class="prev" id="prev"></div>
   <label><span data-i="zoom"></span><input type="range" id="pZ" min="100" max="300" value="100"></label>
   <label>↔<input type="range" id="pX" min="0" max="100" value="50"></label>
@@ -402,6 +456,8 @@ dialog{padding:20px;border-radius:22px}
   <label><span data-i="color"></span><input type="color" id="pCol" value="#f2542d"></label>
   <div class="acts"><button type="button" class="btn" data-close data-i="cancel"></button><button class="btn hot" data-i="save"></button></div>
 </form></dialog>
+
+<dialog id="dView"><div id="vBody"></div></dialog>
 
 <dialog id="dCart">
   <h3 data-i="yourCart"></h3>
@@ -415,6 +471,7 @@ dialog{padding:20px;border-radius:22px}
   <label><span data-i="fName"></span><input id="cN" required></label>
   <label><span data-i="fAddr"></span><input id="cA" required></label>
   <label><span data-i="fTel"></span><input id="cT" type="tel" required></label>
+  <p class="cod" data-i="codPay"></p>
   <div class="acts"><button type="button" class="btn" id="back" data-i="back"></button><button class="btn hot" id="placeBtn" data-i="placeOrder"></button></div>
   <div id="waRow" hidden style="margin-top:12px"><p data-i="waNote" style="font-size:.85rem;color:var(--mute);margin:0 0 10px;text-align:center;line-height:1.5"></p><button type="button" class="btn" id="waBtn" data-i="sendWA" style="background:#25d366;border-color:#25d366;color:#fff;width:100%"></button></div>
 </form></dialog>
@@ -423,6 +480,14 @@ dialog{padding:20px;border-radius:22px}
   <h3 data-i="aTitle"></h3>
   <div id="aSetup"><p class="sub" data-i="tokH"></p><label><span data-i="tokL"></span><input id="aTok" type="password" autocomplete="off" spellcheck="false"></label></div>
   <div class="rr"><label><span data-i="ownL"></span><input id="aOwner" autocomplete="off" spellcheck="false" dir="ltr" placeholder="ZeyadTests"></label><label><span data-i="repoL"></span><input id="aRepo" autocomplete="off" spellcheck="false" dir="ltr" placeholder="NOVA"></label></div><p class="sub" data-i="repoH"></p>
+  <details class="shp"><summary data-i="shopT"></summary>
+  <label><span data-i="ph"></span><input id="aPhone" inputmode="tel" dir="ltr" autocomplete="off" placeholder="01000000000"></label>
+  <label><span data-i="waL"></span><input id="aWa" inputmode="tel" dir="ltr" autocomplete="off" placeholder="201000000000"></label>
+  <label><span data-i="igL"></span><input id="aIg" dir="ltr" autocomplete="off" spellcheck="false"></label>
+  <label><span data-i="ttL"></span><input id="aTt" dir="ltr" autocomplete="off" spellcheck="false"></label>
+  <label><span data-i="fbL"></span><input id="aFb" dir="ltr" autocomplete="off" spellcheck="false"></label>
+  <p class="sub" data-i="shopH"></p>
+  </details>
 <label><span id="aPwL" data-i="pw"></span><input id="aPw" type="password" autocomplete="current-password" required></label>
   <p class="amsg" id="aMsg" role="alert"></p>
   <div class="acts"><button type="button" class="btn" data-close data-i="close"></button><button class="btn hot" data-i="unlock"></button></div>
@@ -440,11 +505,7 @@ dialog{padding:20px;border-radius:22px}
 
 <script>
 // ---- Settings: replace with your real numbers/links ----
-const WA_NUMBER = "201000000000";           // international format, no +
-const TIKTOK_URL = "https://www.tiktok.com/@nova_store.egy1"; // your TikTok page
-const INSTAGRAM_URL = "https://www.instagram.com/nova_store.egy1/"; // your Instagram page
-const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61595067384003"; // your Facebook page
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbyAIHIIBFuGSPn8qlP0BZHYBG4xfNcyzEavuaUcAU7Vy2D9u2av7XlmnyRBFYCgpmQGKw/exec";                       // Google Apps Script Web App URL (ends with /exec). Leave empty to skip the sheet
+const SHOP_DEFAULTS = { phone: "01000000000", wa: "201000000000", ig: "https://www.instagram.com/nova_store.egy1/", tt: "https://www.tiktok.com/@nova_store.egy1", fb: "https://www.facebook.com/profile.php?id=61595067384003" };const SHEET_URL = "https://script.google.com/macros/s/AKfycbyAIHIIBFuGSPn8qlP0BZHYBG4xfNcyzEavuaUcAU7Vy2D9u2av7XlmnyRBFYCgpmQGKw/exec";                       // Google Apps Script Web App URL (ends with /exec). Leave empty to skip the sheet
 const CURRENCY = "EGP";
 const GH_OWNER_DEFAULT = "ZeyadTests"; // default GitHub owner (editable in the admin screen)
 const GH_REPO_DEFAULT = "NOVA";      // default repo name (editable in the admin screen)
@@ -473,7 +534,7 @@ const $ = s => document.querySelector(s);
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem('gh_' + k)) || d } catch { return d } };
 const save = (k, v) => { try { localStorage.setItem('gh_' + k, JSON.stringify(v)) } catch { alert('Storage full: use smaller photos or image links.') } };
 
-let lang = load('lang', 'en'), edit = false, cat = 'all', gen = 'all', editId = null;
+let lang = load('lang', 'ar'), edit = false, cat = 'all', gen = 'all', editId = null;
 // ==== PRODUCTS START ====
 const DEFAULT_CATS = [
   {id:'skin', en:'Skincare', ar:'سكين كير'},
@@ -497,6 +558,8 @@ const DEFAULT_PRODS = [
 ];
 let cats = DEFAULT_CATS, prods = DEFAULT_PRODS;
 let adminToken = null, dirty = false, ready = false, publishing = false;
+let shop = Object.assign({}, SHOP_DEFAULTS);
+let extraImgs = [];
 const imgCache = {};
 // ==== PRODUCTS END ====
 let cart = load('cart', {});
@@ -515,8 +578,8 @@ function applyLang() {
   });
   $('#lang').textContent = lang === 'ar' ? 'English' : 'عربي';
   $('#q').placeholder = t('search');
-  const SOC = {wa:'https://wa.me/' + WA_NUMBER, tt:TIKTOK_URL, ig:INSTAGRAM_URL, fb:FACEBOOK_URL};
-  document.querySelectorAll('[data-soc]').forEach(a => a.href = SOC[a.dataset.soc]);
+  const SOC = {wa: shop.wa ? 'https://wa.me/' + shop.wa : '', tt: shop.tt || '', ig: shop.ig || '', fb: shop.fb || ''};
+  document.querySelectorAll('[data-soc]').forEach(a => { const u = SOC[a.dataset.soc] || ''; a.href = u || '#'; a.hidden = !u; });
   render();
 }
 
@@ -543,17 +606,21 @@ function render() {
   const q = ($('#q').value || '').trim().toLowerCase();
   const list = prods.filter(p => (cat === 'all' || p.cat === cat) && (gen === 'all' || !p.g || p.g === 'u' || p.g === gen) && (!q || (p.en + ' ' + p.ar).toLowerCase().includes(q)));
   $('#grid').innerHTML = !ready ? `<div class="empty">${t('loading')}</div>` : list.length ? list.map((p, i) => `
-    <article class="card" style="--d:${i * 60}ms">
+    <article class="card" data-v="${p.id}" style="--d:${i * 60}ms">
       <div class="pic" style="${pic(p)}" role="img" aria-label="${esc(nm(p))}">${p.img ? '' : icon(p.cat)}${p.g === 'w' ? '<span class="bd">♀</span>' : p.g === 'm' ? '<span class="bd">♂</span>' : ''}</div>
       <div class="in">
         <h3>${esc(nm(p))}</h3>
         <div class="price">${p.price} ${CURRENCY}</div>
         <div class="adm"><button data-e="${p.id}">${t('editB')}</button><button data-d="${p.id}">${t('del')}</button></div>
         <button class="btn fill" data-a="${p.id}">${t('add')}</button>
+        <button class="btn ghost" data-vw="${p.id}">${t('details')}</button>
       </div>
     </article>`).join('') : `<div class="empty">${t('empty')}</div>`;
   const n = Object.values(cart).reduce((a, b) => a + b, 0);
   $('#cc').textContent = n;
+  const ph = (shop.phone || '').trim();
+  const fp = $('#fphone');
+  fp.textContent = ph; fp.href = ph ? 'tel:' + ph.replace(/[^0-9+]/g, '') : '#'; fp.hidden = !ph;
 }
 
 function renderCart() {
@@ -583,14 +650,46 @@ function updPrev() {
 function openProd(p) {
   editId = p ? p.id : null; fillCats();
   $('#pEn').value = p ? p.en : ''; $('#pAr').value = p ? p.ar : '';
+  $('#pDEn').value = p ? (p.descEn || '') : ''; $('#pDAr').value = p ? (p.descAr || '') : '';
   $('#pCat').value = p ? p.cat : (cat !== 'all' ? cat : cats[0].id);
   $('#pG').value = p ? (p.g || 'u') : (gen !== 'all' ? gen : 'u');
   $('#pUrl').value = p ? p.img : ''; $('#pFile').value = '';
+  extraImgs = p && Array.isArray(p.imgs) ? p.imgs.slice() : []; $('#pFiles').value = ''; renderMore();
   $('#pZ').value = p ? p.z : 100; $('#pX').value = p ? p.x : 50; $('#pY').value = p ? p.y : 50;
   $('#pPr').value = p ? p.price : ''; $('#pCol').value = p ? p.color : '#f2542d';
   updPrev(); $('#dProd').showModal();
 }
 ['pUrl','pZ','pX','pY','pCol'].forEach(i => $('#' + i).addEventListener('input', updPrev));
+
+function renderMore() {
+  $('#pMore').innerHTML = extraImgs.map((u, i) =>
+    `<div class="th" style="background-image:url('${esc(String(imgCache[u] || u).replace(/'/g, '%27'))}')" title="${t('rm')}"><button type="button" data-rm="${i}" aria-label="${t('rm')}">&times;</button></div>`).join('');
+}
+$('#pMore').addEventListener('click', e => {
+  const b = e.target.closest('button[data-rm]'); if (!b) return;
+  extraImgs.splice(+b.dataset.rm, 1); renderMore();
+});
+$('#pFiles').addEventListener('change', async e => {
+  const files = [...e.target.files]; if (!files.length) return;
+  for (const f of files) {
+    const url = await new Promise(res => {
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const s = Math.min(1, 1000 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+          c.width = im.width * s; c.height = im.height * s;
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          res(c.toDataURL('image/jpeg', .82));
+        };
+        im.src = r.result;
+      };
+      r.readAsDataURL(f);
+    });
+    extraImgs.push(url);
+  }
+  e.target.value = ''; renderMore();
+});
 $('#pFile').addEventListener('change', e => {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
@@ -607,12 +706,48 @@ $('#pFile').addEventListener('change', e => {
   r.readAsDataURL(f);
 });
 $('#fProd').addEventListener('submit', () => {
-  const o = {en:$('#pEn').value.trim(), ar:$('#pAr').value.trim(), cat:$('#pCat').value, g:$('#pG').value, img:$('#pUrl').value.trim(),
+  const o = {en:$('#pEn').value.trim(), ar:$('#pAr').value.trim(), descEn:$('#pDEn').value.trim(), descAr:$('#pDAr').value.trim(), cat:$('#pCat').value, g:$('#pG').value, img:$('#pUrl').value.trim(),
     z:+$('#pZ').value, x:+$('#pX').value, y:+$('#pY').value, price:+$('#pPr').value, color:$('#pCol').value};
+  if (extraImgs.length) o.imgs = extraImgs.slice();
   if (editId) Object.assign(prods.find(p => p.id === editId), o);
   else prods.push({id:Date.now(), ...o});
   markDirty(); render();
 });
+
+function vGal(p) {
+  const imgs = [p.img, ...(p.imgs || [])].filter(Boolean);
+  if (!imgs.length) return `<div class="vpic" style="${pic(p)}" role="img" aria-label="${esc(nm(p))}">${icon(p.cat)}</div>`;
+  const slide = u => `<div class="vpic" role="img" aria-label="${esc(nm(p))}" style="background-color:${p.color || '#f2c7d8'};background-image:url('${esc(String(imgCache[u] || u).replace(/'/g, '%27'))}');background-size:cover;background-position:center"></div>`;
+  const many = imgs.length > 1;
+  return `<div class="vgal"><div class="vtrk" id="vTrk">${imgs.map(slide).join('')}</div>` +
+    (many ? `<button type="button" class="vnav p" data-vd="-1" aria-label="prev">&#8249;</button>`
+          + `<button type="button" class="vnav n" data-vd="1" aria-label="next">&#8250;</button>`
+          + `<div class="vdots">${imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : '') +
+    `</div>`;
+}
+
+function vWire() {
+  const trk = $('#vTrk'); if (!trk) return;
+  const dots = document.querySelectorAll('#vBody .vdots i');
+  const idx = () => Math.round(Math.abs(trk.scrollLeft) / Math.max(1, trk.clientWidth));
+  const paint = () => dots.forEach((d, j) => d.classList.toggle('on', j === idx()));
+  trk.addEventListener('scroll', paint, { passive: true });
+  document.querySelectorAll('#vBody .vnav').forEach(b => b.onclick = () => {
+    const n = Math.max(0, Math.min(trk.children.length - 1, idx() + (+b.dataset.vd)));
+    trk.scrollTo({ left: (document.documentElement.dir === 'rtl' ? -1 : 1) * n * trk.clientWidth, behavior: 'smooth' });
+  });
+}
+
+function openView(p) {
+  if (!p) return;
+  const d = lang === 'ar' ? (p.descAr || p.descEn || '') : (p.descEn || p.descAr || '');
+  $('#vBody').innerHTML = `${vGal(p)}
+    <h3>${esc(nm(p))}</h3>
+    <div class="vprice">${p.price} ${CURRENCY}</div>
+    ${d ? `<p class="vdesc">${esc(d)}</p>` : ''}
+    <div class="acts"><button type="button" class="btn" data-close>${t('keep')}</button><button type="button" class="btn hot" data-va="${p.id}">${t('add')}</button></div>`;
+  $('#dView').showModal(); vWire();
+}
 
 // ---- Categories ----
 function renderCatList() {
@@ -634,12 +769,16 @@ $('#catList').onclick = e => {
 
 // ---- Global clicks ----
 document.addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (card && card.dataset.v && !e.target.closest('button')) { openView(prods.find(p => p.id == card.dataset.v)); return; }
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
   if (d.g) { gen = d.g; render(); if (b.classList.contains('tile')) $('#shop').scrollIntoView({behavior:'smooth'}); }
   else if (d.cat) { cat = d.cat; render(); }
   else if (d.a) { setCart(d.a, 1); toast(); b.classList.add('pop'); setTimeout(() => b.classList.remove('pop'), 400); }
   else if (d.e) { openProd(prods.find(p => p.id == d.e)); }
+  else if (d.va) { setCart(d.va, 1); toast(); $('#dView').close(); }
+  else if (d.vw) { openView(prods.find(p => p.id == d.vw)); }
   else if (d.d) { if (confirm(t('del') + '?')) { prods = prods.filter(p => p.id != d.d); delete cart[d.d]; save('cart', cart); markDirty(); render(); } }
   else if (d.m) setCart(d.m, -1);
   else if (d.p) setCart(d.p, 1);
@@ -677,9 +816,9 @@ $('#fCheck').addEventListener('submit', e => {
   waMsg = m; placed = true;
   cart = {}; save('cart', cart); cnt(); renderCart(); // order is in: empty the cart
   const b = $('#placeBtn'); b.classList.add('ok'); b.dataset.i = 'placed'; b.textContent = t('placed');
-  $('#waRow').hidden = false;
+  $('#waRow').hidden = !shop.wa;
 });
-$('#waBtn').onclick = () => window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waMsg), '_blank');
+$('#waBtn').onclick = () => { if (!shop.wa) return; window.open('https://wa.me/' + shop.wa + '?text=' + encodeURIComponent(waMsg), '_blank'); };
 
 document.documentElement.classList.add('js');
 $('#q').addEventListener('input', render);
@@ -691,11 +830,15 @@ document.querySelectorAll('.rv').forEach(e => io ? io.observe(e) : e.classList.a
 Object.assign(T.en, {admin:"Admin", aTitle:"Admin access", pw:"Password", newPw:"Choose a password (min 6 characters)", tokL:"GitHub token", tokH:"One-time setup on this device. Paste your GitHub token: it gets encrypted with your password and stays in this browser only.", unlock:"Unlock", forget:"Reset this device", forgetQ:"Remove the saved login from this device? You will need your GitHub token again.", wrongPw:"Wrong password", pwShort:"Password must be at least 6 characters", badTok:"GitHub rejected this token. Check it has access to this repo.", unlocked:"Admin unlocked", publish:"Publish", dl:"Download JSON", imp:"Import JSON", discard:"Discard changes", lock:"Lock", uploading:"Uploading", pubDone:"Published ✓ Live in about a minute", pubFail:"Publish failed", impBad:"This is not a valid products file", impOk:"Imported. Press Publish to make it live", discardQ:"Discard all unpublished changes?", lockQ:"You have unpublished changes. Lock anyway?", loading:"Loading…"});
 Object.assign(T.ar, {admin:"الأدمن", aTitle:"دخول الأدمن", pw:"الباسورد", newPw:"اختار باسورد (6 حروف على الأقل)", tokL:"GitHub token", tokH:"إعداد لمرة واحدة على الجهاز ده. الصق التوكن بتاعك: بيتشفّر بالباسورد وبيفضل في المتصفح ده بس.", unlock:"دخول", forget:"مسح الدخول من الجهاز ده", forgetQ:"تمسح بيانات الدخول المحفوظة من الجهاز ده؟ هتحتاج التوكن تاني.", wrongPw:"الباسورد غلط", pwShort:"الباسورد لازم يكون 6 حروف على الأقل", badTok:"GitHub رفض التوكن. اتأكد إنه عنده صلاحية على الريبو ده.", unlocked:"تم فتح الأدمن", publish:"نشر", dl:"تحميل JSON", imp:"استيراد JSON", discard:"إلغاء التعديلات", lock:"قفل", uploading:"برفع", pubDone:"تم النشر ✓ هيظهر للكل في حوالي دقيقة", pubFail:"النشر فشل", impBad:"الملف ده مش ملف منتجات صحيح", impOk:"تم الاستيراد. اضغط نشر عشان يظهر للكل", discardQ:"تلغي كل التعديلات غير المنشورة؟", lockQ:"فيه تعديلات لسه متنشرتش. تقفل برضه؟", loading:"جاري التحميل…"});
 
+Object.assign(T.en, {cod:"Cash on delivery", codPay:"You pay cash when the order arrives.", dEn:"Description (English)", dAr:"Description (Arabic)", ph:"Shop phone number", phH:"Shown in the footer. Digits only, keep the leading 0.", waL:"WhatsApp number (with country code)", igL:"Instagram link", ttL:"TikTok link", fbL:"Facebook link", shopT:"Shop details (phone and links)", shopH:"Leave any link empty and its button disappears from the site. Press Publish to make them live."});
+Object.assign(T.ar, {cod:"الدفع عند الاستلام", codPay:"بتدفع كاش لما الطلب يوصلك.", dEn:"الوصف (إنجليزي)", dAr:"الوصف (عربي)", ph:"رقم تليفون المتجر", phH:"بيظهر في الفوتر. أرقام بس، ومتنساش الصفر الأول.", waL:"رقم واتساب (بكود الدولة)", igL:"لينك إنستجرام", ttL:"لينك تيك توك", fbL:"لينك فيسبوك", shopT:"بيانات المتجر (التليفون واللينكات)", shopH:"أي لينك تسيبه فاضي، زراره بيختفي من الموقع. واضغط نشر عشان يظهر للعملاء."});
+Object.assign(T.en, {details:"Details", moreImg:"More photos (optional)", moreH:"The main photo stays first in the gallery. Extra photos follow in the order you add them.", rm:"Remove"});
+Object.assign(T.ar, {details:"التفاصيل", moreImg:"صور إضافية (اختياري)", moreH:"الصورة الأساسية بتفضل أول واحدة في المعرض، وبعدها الصور الإضافية بترتيب إضافتك.", rm:"شيل"});
 Object.assign(T.en, {synced:"Synced", unsynced:"Not synced yet", syncing:"Publishing…", syncedH:"Every change is live on the site", unsyncedH:"Saved on this phone only. It syncs to GitHub when the connection is back.", offWait:"No connection right now. Your changes are saved on this phone and will sync when the internet is back.", storeFull:"Storage is full: use smaller photos or image links.", ownL:"GitHub owner", repoL:"Repo", repoH:"The account and repo that hold the shop. Change them if you rename the repo.", repoNeed:"Enter the GitHub owner and the repo name."});
 Object.assign(T.ar, {synced:"متزامن", unsynced:"لسه متزامنش", syncing:"بيتنشر…", syncedH:"كل التعديلات ظاهرة على الموقع", unsyncedH:"محفوظ على الموبايل بس، وهيتزامن مع GitHub أول ما النت يرجع.", offWait:"مفيش نت دلوقتي. تعديلاتك محفوظة على الموبايل وهتتزامن أول ما النت يرجع.", storeFull:"المساحة اتملت: استخدم صور أصغر أو روابط صور.", ownL:"اسم الحساب على GitHub", repoL:"اسم الريبو", repoH:"اسم الحساب والريبو بتاع المتجر. غيّرهم لو غيّرت اسم الريبو.", repoNeed:"اكتب اسم الحساب واسم الريبو."});
 const VAULT_KEY = 'nova_vault';
 const PEND_KEY = 'nova_pending';
-function savePending() { try { localStorage.setItem(PEND_KEY, JSON.stringify({ cats, prods, ts: Date.now() })); } catch { toast(t('storeFull')); } }
+function savePending() { try { localStorage.setItem(PEND_KEY, JSON.stringify({ cats, prods, shop, ts: Date.now() })); } catch { toast(t('storeFull')); } }
 function clearPending() { try { localStorage.removeItem(PEND_KEY); } catch {} }
 function syncUI() {
   const el = document.getElementById('syncStat');
@@ -732,6 +875,8 @@ function openAdmin() {
   $('#aForget').hidden = !has;
   $('#aMsg').textContent = ''; $('#aPw').value = ''; $('#aTok').value = '';
   $('#aOwner').value = repoCfg.owner; $('#aRepo').value = repoCfg.repo;
+  $('#aPhone').value = shop.phone || ''; $('#aWa').value = shop.wa || '';
+  $('#aIg').value = shop.ig || ''; $('#aTt').value = shop.tt || ''; $('#aFb').value = shop.fb || '';
   if (!$('#dAdmin').open) $('#dAdmin').showModal();
   $('#aPw').focus();
 }
@@ -745,6 +890,9 @@ $('#fAdmin').addEventListener('submit', async e => {
     if (!ow || !rp) { msg.textContent = t('repoNeed'); return; }
     repoCfg = { owner: ow, repo: rp };
     try { localStorage.setItem(REPO_KEY, JSON.stringify(repoCfg)); } catch {}
+    const next = { phone: ($('#aPhone').value || '').replace(/[^0-9+]/g, ''), wa: ($('#aWa').value || '').replace(/[^0-9]/g, ''),
+      ig: ($('#aIg').value || '').trim(), tt: ($('#aTt').value || '').trim(), fb: ($('#aFb').value || '').trim() };
+    if (JSON.stringify(next) !== JSON.stringify(shop)) { shop = next; markDirty(); }
     let tok;
     if (setup) {
       tok = $('#aTok').value.trim();
@@ -770,11 +918,11 @@ async function discard() {
 async function loadData() {
   try {
     const r = await fetch(DATA_FILE + '?t=' + Date.now(), {cache:'no-store'});
-    if (r.ok) { const j = await r.json(); if (Array.isArray(j.prods) && Array.isArray(j.cats) && j.cats.length) { cats = j.cats; prods = j.prods; } }
+    if (r.ok) { const j = await r.json(); if (Array.isArray(j.prods) && Array.isArray(j.cats) && j.cats.length) { cats = j.cats; prods = j.prods; } if (j.shop && typeof j.shop === 'object') shop = Object.assign({}, SHOP_DEFAULTS, j.shop); }
   } catch {}
   try {
     const p = JSON.parse(localStorage.getItem(PEND_KEY));
-    if (p && Array.isArray(p.prods) && p.prods.length && Array.isArray(p.cats) && p.cats.length) { cats = p.cats; prods = p.prods; dirty = true; }
+    if (p && Array.isArray(p.prods) && p.prods.length && Array.isArray(p.cats) && p.cats.length) { cats = p.cats; prods = p.prods; if (p.shop && typeof p.shop === 'object') shop = Object.assign(shop, p.shop); dirty = true; }
   } catch {}
   ready = true;
 }
@@ -796,16 +944,23 @@ async function publish() {
   if (!navigator.onLine) { toast(t('offWait')); syncUI(); return; }
   publishing = true; syncUI();
   try {
+    let shot = 0;
     for (const p of prods) {
-      const m = /^data:image\/(\w+);base64,/.exec(p.img || '');
-      if (!m) continue;
-      toast(t('uploading') + ' ' + p.en + '…');
-      const slug = (p.en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'product');
-      const path = 'images/' + slug + '-' + Date.now() + '.' + (m[1] === 'jpeg' ? 'jpg' : m[1]);
-      await putFile(path, p.img.slice(m[0].length), 'Add image: ' + p.en);
-      imgCache[path] = p.img; p.img = path;
+      const slots = [];
+      if (p.img) slots.push({ get: () => p.img, set: v => { p.img = v; } });
+      (p.imgs || []).forEach((_, i) => slots.push({ get: () => p.imgs[i], set: v => { p.imgs[i] = v; } }));
+      for (const slot of slots) {
+        const cur = slot.get() || '';
+        const m = /^data:image\/(\w+);base64,/.exec(cur);
+        if (!m) continue;
+        toast(t('uploading') + ' ' + p.en + '…');
+        const slug = (p.en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'product');
+        const path = 'images/' + slug + '-' + Date.now() + '-' + (++shot) + '.' + (m[1] === 'jpeg' ? 'jpg' : m[1]);
+        await putFile(path, cur.slice(m[0].length), 'Add image: ' + p.en);
+        imgCache[path] = cur; slot.set(path);
+      }
     }
-    await putFile(DATA_FILE, strB64(JSON.stringify({updated:new Date().toISOString(), cats, prods}, null, 2)), 'Update products');
+    await putFile(DATA_FILE, strB64(JSON.stringify({updated:new Date().toISOString(), shop, cats, prods}, null, 2)), 'Update products');
     dirty = false; clearPending(); render(); toast(t('pubDone'));
   } catch (err) { alert(t('pubFail') + '\n' + err.message); }
   publishing = false; syncUI();
@@ -813,7 +968,7 @@ async function publish() {
 
 function downloadJSON() {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({cats, prods}, null, 2)], {type:'application/json'}));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({shop, cats, prods}, null, 2)], {type:'application/json'}));
   a.download = 'products.json';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);

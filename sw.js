@@ -2,7 +2,7 @@
 const PROJECT = 'nova-store';
 const VERSION = 'v1';
 const CACHE = 'pwa-' + PROJECT + '-' + VERSION;
-const ASSETS = ["./admin-guide.html", "./","./images/test-1794014223895.jpg","./index.html","./products.json"];
+const ASSETS = ["./","./images/test-1794014223895.jpg","./index.html","./og-image.png","./products.json"];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
