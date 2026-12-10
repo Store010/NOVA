@@ -1,6 +1,13 @@
 {
-  "shop": {"phone": "01000000000", "wa": "201000000000", "ig": "https://www.instagram.com/nova_store.egy1/", "tt": "https://www.tiktok.com/@nova_store.egy1", "fb": "https://www.facebook.com/profile.php?id=61595067384003"},
-  "updated": "2026-11-07T01:17:06.111Z",
+  "updated": "2026-12-10T20:43:23.397Z",
+  "shop": {
+    "phone": "01000000000",
+    "wa": "201000000000",
+    "ig": "https://www.instagram.com/nova_store.egy1/",
+    "tt": "https://www.tiktok.com/@nova_store.egy1",
+    "fb": "https://www.facebook.com/profile.php?id=61595067384003",
+    "pass": "e8a813b0f2f55d316deac15886f22e6d24290d239901b49d9c18965c4ada106a"
+  },
   "cats": [
     {
       "id": "skin",
@@ -181,17 +188,39 @@
       "y": 50
     },
     {
-      "id": 1794014222880,
-      "en": "Test",
-      "ar": "تيست",
-      "cat": "acc",
-      "g": "u",
-      "img": "images/test-1794014223895.jpg",
-      "z": 100,
+      "id": 1796935222399,
+      "en": "Hello",
+      "ar": "هاي",
+      "descEn": "Welcome",
+      "descAr": "اهلا",
+      "cat": "skin",
+      "g": "w",
+      "img": "images/hello-1796935389833-1.jpg",
+      "z": 121,
       "x": 50,
       "y": 50,
-      "price": 200,
-      "color": "#f2542d"
+      "price": 500,
+      "color": "#f2542d",
+      "imgs": [
+        "images/hello-1796935395246-2.jpg"
+      ],
+      "colors": [
+        {
+          "n": "احبا",
+          "h": "#f2c7d8",
+          "img": "",
+          "sizes": [
+            {
+              "n": "50 مل",
+              "img": "images/hello-1796935397711-3.jpg"
+            },
+            {
+              "n": "100 مل",
+              "img": "images/hello-1796935400779-4.jpg"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
